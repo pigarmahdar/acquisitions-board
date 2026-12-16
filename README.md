@@ -22,6 +22,29 @@ npm run build
 npm run preview    # or: python3 -m http.server -d dist
 ```
 
+## Deploying (GitHub Pages)
+
+Repo: https://github.com/pigarmahdar/acquisitions-board (public)
+Live: https://pigarmahdar.github.io/acquisitions-board/
+
+Every push to `main` triggers `.github/workflows/deploy.yml`, which builds
+with Vite and deploys `dist/` via the official Pages actions. Pages itself
+was enabled once with:
+
+```bash
+gh api --method POST repos/pigarmahdar/acquisitions-board/pages -f build_type=workflow
+```
+
+The workflow injects `VITE_TLDRAW_KEY` from the repo's Actions secrets —
+see the license section below; **the live canvas stays blank without it**.
+
+Project sites are served from `/acquisitions-board/`, so production builds
+default to that base path (`vite.config.js`). To move to a custom domain:
+add `public/CNAME` containing the domain and point DNS at GitHub Pages —
+the workflow detects the CNAME file and builds with base `/` automatically.
+
+Manual redeploy: `gh workflow run "Deploy to GitHub Pages" --ref main`.
+
 ## Using the board
 
 - **Drag cards anywhere.** Positions persist in your browser (localStorage).
@@ -83,8 +106,16 @@ https://tldraw.dev/community/license and put the key in `.env.local`:
 VITE_TLDRAW_KEY=your-key-here
 ```
 
-Without a key the app runs fine in `npm run dev` but shows tldraw's
-"Get a license for production" watermark in a built site.
+Keys encode the allowed hosts, so request the key for
+`pigarmahdar.github.io` (and re-request/update it when a custom domain is
+chosen). For GitHub Pages, store the same value as the repo secret
+`VITE_TLDRAW_KEY` instead — the deploy workflow reads it at build time.
+
+Without a key the app runs fine on `localhost`/`127.0.0.1` (development
+mode), but on a public domain tldraw removes the canvas a few seconds
+after load (`tl-license-expired`) — verified against the live Pages
+deploy. A hobby license keeps the "made with tldraw" watermark, which is
+required by its terms.
 
 ## Dev / verification scripts
 
