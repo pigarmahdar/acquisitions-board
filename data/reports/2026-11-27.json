@@ -1,0 +1,364 @@
+{
+  "id": "2026-11-27",
+  "title": "Acquisition Report — 27 November 2026",
+  "source": "ManaBox scan `web-33e52f19cb5a4f4d-manabox-scan-2026-11-27.csv` (34 rows, 36 units incl. 3× Thespian's Stage). Every card read via `scry oracle` (canonical Oracle text) against your 12 active commanders.",
+  "stats": {
+    "spend_total": 119.48,
+    "spend_note": "assuming per-unit pricing ($118.30 if the Thespian's Stage $0.59 covers all three)",
+    "median": 1.79,
+    "average": null,
+    "rarity": {
+      "rare": 19,
+      "mythic": 4,
+      "uncommon": 7,
+      "common": 4
+    },
+    "foils_raw": "Chamber of Manipulation, David and Carol Marcus",
+    "foil_count": 2,
+    "most_expensive": {
+      "name": "Orcrist, Goblin-cleaver",
+      "price": 15.99
+    },
+    "top5_share": null
+  },
+  "sections": [
+    {
+      "title": "1. The headline: this is a blue control purchase",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "**21 of 33 unique cards are mono-blue or WU.** That is not a random scatter — it is a coherent archetype you have been building toward across Sokrates, Tam, Gor Muldrak, Ivy, Eluge (\"Island, Pass\"), Ms. Bumbleflower, and Zedruu."
+        },
+        {
+          "type": "heading",
+          "text": "1a. Steal & bounce (the core)"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Card",
+            "CMC",
+            "Effect"
+          ],
+          "rows": [
+            {
+              "Card": "Riptide Entrancer",
+              "CMC": "3",
+              "Effect": "Combat damage → permanently steal that creature"
+            },
+            {
+              "Card": "Chromeshell Crab",
+              "CMC": "5",
+              "Effect": "Morph (4U) → swap any creature you control with any opponent's"
+            },
+            {
+              "Card": "Overtaker",
+              "CMC": "2",
+              "Effect": "3U, tap, discard → steal till end of turn + haste"
+            },
+            {
+              "Card": "Callous Oppressor",
+              "CMC": "3",
+              "Effect": "Tap → steal any creature not of the chosen type, while it stays tapped"
+            },
+            {
+              "Card": "Cephalid Constable",
+              "CMC": "3",
+              "Effect": "Combat damage → bounce up to that many permanents"
+            },
+            {
+              "Card": "Chamber of Manipulation (foil)",
+              "CMC": "4",
+              "Effect": "Enchant land → land taps to steal till end of turn"
+            },
+            {
+              "Card": "Boomerang ×2",
+              "CMC": "2",
+              "Effect": "Bounce any permanent"
+            },
+            {
+              "Card": "Champion's Victory (PTK)",
+              "CMC": "1",
+              "Effect": "Bounce an attacker, only if you'd been attacked this step"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Nuance: these five steal effects are **not interchangeable**. Riptide Entrancer and Chromeshell Crab are permanent theft (the strongest); Overtaker and Chamber are one-turn theft that needs a haste/exploit outlet; Callous Oppressor is a *lock* — the theft persists only while Oppressor stays tapped, so it pairs with untap prevention, not with sacrifice outlets. Do not slot them as generic \"steal\" — each wants a different follow-up."
+        },
+        {
+          "type": "heading",
+          "text": "1b. Blue answers & taxes"
+        },
+        {
+          "type": "list",
+          "bullets": [
+            "**Dissipation Field** (4) — any permanent that damages you bounces. Symbiotic with Zedruu/giveaway politics: damage-based removal becomes your bounce suite.",
+            "**Cloud Cover** (2WU) — bounce your own permanent when targeted. **WU identity only** — see §4.",
+            "**Chill** (2) — red spells cost {2} more. Narrow but real in mono-red metas.",
+            "**Embargo** (4) — nonlands don't untap, you pay 2 life/upkeep. Close to a one-sided lock in Eluge (your board holds a one-turn muster via \"don't untap\" + flash); dangerous to cast for tempo, best as a pillowfort endgame piece.",
+            "**Balance of Power** (5) — catch-up draw off the opponent's hand-size lead. Fits Sokrates (Card Draw Capitalism) and Kynaios/Tiro tax-garden perfectly.",
+            "**Crystal Spray** (3) — text-change color/land words + draw. The hidden gem: it is the only colour-word-hate removal here (turn \"black\" protection into \"white\", etc.) and its draw means it cycles in any blue list.",
+            "**Artificial Evolution** (1) — change creature type indefinitely. Changeling enabler — see §2."
+          ],
+          "numbered": [],
+          "paragraphs": []
+        },
+        {
+          "type": "heading",
+          "text": "1c. Morph / phasing (old-mechanic revival)"
+        },
+        {
+          "type": "prose",
+          "text": "Riptide Entrancer and Chromeshell Crab are both morph; Teferi's Imp is phasing (discard out / draw in). Cheap blue evasion that doubles as card selection. In Eluge and Sokrates this is a two-for-one that also *hides* a steal piece until the morph flip — information asymmetry is a political tool, not just a combat trick."
+        }
+      ]
+    },
+    {
+      "title": "2. Copy / mimicry cluster (second theme)",
+      "blocks": [
+        {
+          "type": "list",
+          "bullets": [
+            "**Mirage Mirror** (3, colourless) — becomes a copy of any artifact/creature/enchantment/land till end of turn. Universal everywhere; strongest in Ivy (needs a {2} \"copy this turn\" that also copies your own best permanent).",
+            "**Thespian's Stage ×3** (0, colourless) — copies any land. The only card you bought in triplicate, and the deepest cut: Stage is a **second copy of your best land** (Command Tower, bounce land, and in a landfall deck, a second Kynaios/Tiro activation). Three copies suggests you intend one per land-heavy deck.",
+            "**Gogo, Master of Mimicry** (2U) — {X}{X}, tap → copy target activated/triggered ability X times. The only card here that copies *abilities rather than permanents*. Perfect for Ivy and Ms. Bumbleflower (triggered-ability density), serviceable for Gor Muldrak (trigger doubling via X=2+).",
+            "**Harness Infinity** (3BBGGG) — exchange hand and graveyard. Not a copy effect per se but the same philosophy: your graveyard becomes your library. **Only legal in Morophon and Wise Mothman** (§4). In Mothman this is a one-card mill engine: dump a radiated-mill graveyard into hand, then re-mill it."
+          ],
+          "numbered": [],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "3. Colourless & multicolour satellites",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Card",
+            "CMC",
+            "Role"
+          ],
+          "rows": [
+            {
+              "Card": "Lux Cannon",
+              "CMC": "4",
+              "Role": "Tap → charge counter; 3 counters → destroy any permanent"
+            },
+            {
+              "Card": "Culling Scales",
+              "CMC": "3",
+              "Role": "Upkeep → destroy the lowest-MV nonland permanent (anyone's)"
+            },
+            {
+              "Card": "The Guardian of Forever",
+              "CMC": "3",
+              "Role": "Defender 0/6; sac a nontoken creature → it returns at next end step (Legends)"
+            },
+            {
+              "Card": "Orcrist, Goblin-cleaver",
+              "CMC": "3",
+              "Role": "Equipment; on combat damage choose a creature type → treasure token per creature of that type. **Your priciest card ($15.99)**"
+            },
+            {
+              "Card": "Grim Feast",
+              "CMC": "1BG",
+              "Role": "Upkeep: 1 damage to you; gain life = toughness when a creature dies in an opponent's graveyard"
+            },
+            {
+              "Card": "Yavimaya Elder",
+              "CMC": "1GG",
+              "Role": "Dies → tutor 2 basics; sac → draw"
+            },
+            {
+              "Card": "David and Carol Marcus, Creators",
+              "CMC": "2G",
+              "Role": "ETB → tapped Planet land token (any colour)"
+            },
+            {
+              "Card": "Shu General (PTK)",
+              "CMC": "3W",
+              "Role": "Vigilance + horsemanship (\"can't be blocked except by horsemanship\")"
+            },
+            {
+              "Card": "Yuan Shao's Infantry (PTK)",
+              "CMC": "3R",
+              "Role": "\"Can't be blocked if it attacks alone\""
+            },
+            {
+              "Card": "Lwaxana Troi, Charming Guest",
+              "CMC": "1R",
+              "Role": "Optional untap; 2R tap → target creature's triggered ability triggers an extra time (Lwaxana stays tapped)"
+            },
+            {
+              "Card": "Sacred Ground",
+              "CMC": "1W",
+              "Role": "Land milled by opponents returns to battlefield"
+            },
+            {
+              "Card": "Circle of Protection: Black",
+              "CMC": "1W",
+              "Role": "Prevent black-source damage"
+            },
+            {
+              "Card": "Demystify",
+              "CMC": "W",
+              "Role": "Destroy enchantment"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Three observations:"
+        },
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "**The PTK combat-evasion trio** (Shu General, Yuan Shao's Infantry, Champion's Victory) is a deliberate micro-package: horsemanship + solo-attack unblockable + bounce-to-protect. Champion's Victory is the only one that is *political* — it exists for Zedruu and Kynaios/Tiro pods, where \"I've been attacked, so your attacker goes home\" is a negotiating chip, not just removal. Shu General and Yuan Shao's Infantry are just unblockable bodies; they are **the weakest picks here on power** and there mainly because Portal Three Kingdoms is collectible/fun in your context."
+          ],
+          "paragraphs": []
+        },
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "**Lux Cannon vs Culling Scales are opposite philosophies**: Cannon is slow, deliberate, any-permanent removal (3 turns to fire). Scales is a symmetric chaos piece that destroys *small* permanents — it punishes low-MV commanders and Moxen builds, but it will take your own 1-mana rocks too. In a political deck Scales is a bargaining chip (\"I'll point it at your mana rock\"); Cannon is a threat you must defend once it's loaded."
+          ],
+          "paragraphs": []
+        },
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "**Grim Feast is the most over-costed card here relative to function** — 1 life per upkeep to gain toughness when opponents' creatures die. It is a support card for Wise Mothman (mill → opponent graveyard synergy) more than a standalone engine; in any other deck it is usually a dead enchantment."
+          ],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "4. Alignment with your 12 active decks",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Legend: ✅ legal + on-theme · ⚠️ legal but off-plan · ❌ illegal (colour identity)"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Purchased card",
+            "Strongest fit",
+            "Also playable",
+            "Illegal in"
+          ],
+          "rows": [
+            {
+              "Purchased card": "Riptide Entrancer, Overtaker, Callous Oppressor, Cephalid Constable, Chromeshell Crab, Dissipation Field, Chill, Embargo, Crystal Spray, Artificial Evolution, Teferi's Imp, Boomerang ×2, Chamber of Manipulation, Champion's Victory, Balance of Power, Mirage Mirror, Thespian's Stage ×3, Lux Cannon, Culling Scales, Guardian of Forever, Orcrist, Gogo",
+              "Strongest fit": "**Eluge** (mono-blue steal), **Ivy** (copy garden), **Gor Muldrak** (text-change + steal), **Sokrates** (Balance of Power, bounce-into-hand synergy)",
+              "Also playable": "Tam, Bumbleflower, Shared stack",
+              "Illegal in": "Jared (no blue)"
+            },
+            {
+              "Purchased card": "Cloud Cover (WU)",
+              "Strongest fit": "**Sokrates**, **Zedruu**",
+              "Also playable": "Morophon, FF4, Kynaios & Tiro",
+              "Illegal in": "All GU/BGU lists + Eluge"
+            },
+            {
+              "Purchased card": "Harness Infinity, Grim Feast (BG)",
+              "Strongest fit": "**Wise Mothman** (mill→hand), **Morophon** (any colour)",
+              "Also playable": "—",
+              "Illegal in": "Everything else"
+            },
+            {
+              "Purchased card": "Shu General, Sacred Ground, CoP:Black, Demystify (W)",
+              "Strongest fit": "Zedruu support / Morophon",
+              "Also playable": "Sokrates, FF4, Bumbleflower, Kynaios & Tiro",
+              "Illegal in": "GU, BGU, mono-U, Jared has W (legal)"
+            },
+            {
+              "Purchased card": "Yuan Shao's Infantry, Lwaxana Troi (R)",
+              "Strongest fit": "Morophon, Jared",
+              "Also playable": "FF4, Kynaios & Tiro, Zedruu",
+              "Illegal in": "GU, BGU, Sokrates, Bumbleflower, Eluge"
+            },
+            {
+              "Purchased card": "Yavimaya Elder, David and Carol Marcus (G)",
+              "Strongest fit": "Tam, Gor, Ivy, Wise Mothman, Bumbleflower",
+              "Also playable": "Morophon, FF4, Jared, Kynaios & Tiro",
+              "Illegal in": "Sokrates, Zedruu, Eluge"
+            },
+            {
+              "Purchased card": "Orcrist (colourless equip)",
+              "Strongest fit": "**Jared / Kamikaze Highway** (monarch-goad combat; type Treasures scale with Changeling boards)",
+              "Also playable": "Morophon",
+              "Illegal in": "— (legal everywhere)"
+            },
+            {
+              "Purchased card": "Guardian of Forever (colourless)",
+              "Strongest fit": "Wise Mothman (sac fodder), Morophon",
+              "Also playable": "Anywhere with recursion",
+              "Illegal in": "—"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "The cleanest mapping if you slot one purchase per deck priority:"
+        },
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "**Eluge (Island, Pass)** — Riptide Entrancer, Callous Oppressor, Dissipation Field, Embargo. This is your permanent-theft home.",
+            "**Ivy (Copycat Garden)** — Gogo, Mirage Mirror, Artificial Evolution, Teferi's Imp.",
+            "**Gor Muldrak (Evolutionary Biology)** — Crystal Spray, Chromeshell Crab, Lux Cannon.",
+            "**Sokrates (Card Draw Capitalism)** — Cloud Cover, Balance of Power, Riptide Entrancer.",
+            "**Wise Mothman (Irradiated Mill)** — Harness Infinity, Grim Feast, Guardian of Forever.",
+            "**Jared (Kamikaze Highway)** — Orcrist, Yuan Shao's Infantry.",
+            "**Zedruu** — Dissipation Field, Champion's Victory, Cloud Cover.",
+            "**Morophon (Changelings)** — Artificial Evolution, Orcrist, Lwaxana Troi, Harness Infinity, Thespian's Stage ×1."
+          ],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "5. Nuances worth surfacing",
+      "blocks": [
+        {
+          "type": "list",
+          "bullets": [
+            "**Your buy is a referendum on *borrowing*.** Fourteen of these cards take, swap, copy, or give back a permanent. In a political meta this is not power-maxy greedy — it is *reversible* power, which is exactly the style Zedruu/Kynaios/Ms. Bumbleflower pods reward.",
+            "**Old mechanics signal intent, not bulk.** Morph, phasing, horsemanship, PTK evasion, Onslaught spellshaper, Mirrodin counters — the only three copies of any card (Stage) aside, the set distribution is heavily 1999–2004. These are designed cards (deliberate rulings text), not filler — which also means they are *medium power on purpose*. Do not expect them to out-power modern staples; expect them to be readable and fun in exactly the pods you like.",
+            "**Price tells a story too.** You paid for the \"fun legends\" (Orcrist $15.99, Chamber foil $11.99) and negotiated near-bulk prices on the blue control staples ($0.35–$2.29). The expensive dollars went to *collectibility and character*, not to competitive staples — which matches your buying signature historically.",
+            "**Three cards are dead on arrival if you play high-power pods:** Yuan Shao's Infantry, Shu General, Grim Feast. They are the only ones that are colour-legal but functionally useless outside their exact deck. Everything else has a stated home above."
+          ],
+          "numbered": [],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "6. What I would slot first",
+      "blocks": [
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "Thespian's Stage → any land-heavy deck that copies lands (Kynaios & Tiro landfall list first).",
+            "Gogo → Ivy. It is the only card whose ceiling is *your* board state, not its own text.",
+            "Mirage Mirror → Morophon. Changeling copy matters there in a way it doesn't elsewhere.",
+            "Orcrist → Jared. The one piece of genuine equipment preference in the entire purchase — let it be your treasure engine in monarch pods.",
+            "Harness Infinity → Wise Mothman, once you are ready for the mill-into-hand combo. It is a one-card game-ender there and dead air everywhere else."
+          ],
+          "paragraphs": []
+        }
+      ]
+    }
+  ],
+  "verification": "Verification: all 33 unique card names resolved via `scry oracle` (exact Oracle text, CMC, type line, colours). Colour-identity legality checked against each commander's colour identity in the primer frontmatter (Sokrates WU, Morophon WUBRG, Tam GU, Gor Muldrak GU, Fantastic Four WURG, Island/Pass mono-U, Ms. Bumbleflower WUG, Ivy GU, Jared/Kamikaze Highway RGW, Kynaios & Tiro WURG, Wise Mothman BGU, Zedruu WUR). Deck slot suggestions are thematic fit, not audited 100-card builds — confirm against each primer's current list before cutting."
+}

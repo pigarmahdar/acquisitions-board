@@ -1,0 +1,402 @@
+{
+  "id": "2026-12-13",
+  "title": "Acquisition Report — 13 December 2026",
+  "source": "ManaBox scan `web-8c10111c9223cf13-manabox-scan-2026-12-13.csv` (45 rows, 44 unique — Boil ×2: Tempest + World Championship 2000). Every card read via `scry` exact Oracle text and checked against your 12 active commanders. Images saved separately in `~/Desktop/MTG Community Day Haul — Card Images - 13 Dec` (45 jpgs + `_manifest.json`).",
+  "stats": {
+    "spend_total": 129.23,
+    "spend_note": null,
+    "median": 1.29,
+    "average": 2.87,
+    "rarity": {
+      "rare": 32,
+      "mythic": 5,
+      "uncommon": 5,
+      "common": 2,
+      "special": 1
+    },
+    "foils_raw": "Genku Future Shaper, Starfield Vocalist promo, Inevitable Betrayal",
+    "foil_count": 3,
+    "most_expensive": {
+      "name": "Ward of Bones",
+      "price": 27.99
+    },
+    "top5_share": 52.6
+  },
+  "sections": [
+    {
+      "title": "1. The headline: this is a stax / blue-control purchase",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "**19 of 44 unique cards contain blue (U ×13, WU ×6). 14 are colourless.** Average CMC 3.4 (peak CMC 4 and 3). That is not a random scatter — it is a lock-out kit: nonbasic-land hate, tap restrictions, hand-size and attack taxes, plus the interaction to protect them."
+        },
+        {
+          "type": "heading",
+          "text": "1a. Lock pieces (the core)"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Card",
+            "CMC",
+            "Effect"
+          ],
+          "rows": [
+            {
+              "Card": "Back to Basics",
+              "CMC": "3",
+              "Effect": "Nonbasic lands do not untap"
+            },
+            {
+              "Card": "Winter Moon",
+              "CMC": "2",
+              "Effect": "Players cannot untap more than one nonbasic land"
+            },
+            {
+              "Card": "Damping Engine",
+              "CMC": "4",
+              "Effect": "Player with more permanents than each other player cannot play lands or cast artifact/creature/enchantment spells"
+            },
+            {
+              "Card": "Ward of Bones",
+              "CMC": "6",
+              "Effect": "Each opponent who controls more creatures than you cannot cast creatures; same for artifacts/enchantments"
+            },
+            {
+              "Card": "Crawlspace",
+              "CMC": "3",
+              "Effect": "No more than two creatures can attack you each combat"
+            },
+            {
+              "Card": "Umbilicus",
+              "CMC": "4",
+              "Effect": "Each player on upkeep pays 2 life or returns a permanent to hand"
+            },
+            {
+              "Card": "Pandemonium",
+              "CMC": "4",
+              "Effect": "Whenever a creature enters, its controller may deal damage equal to its power to any target"
+            },
+            {
+              "Card": "Earnest Fellowship",
+              "CMC": "2",
+              "Effect": "Each creature has protection from each of its colours"
+            },
+            {
+              "Card": "Mirror of Life Trapping",
+              "CMC": "4",
+              "Effect": "Cast creatures get exiled; they only return when this leaves"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Nuance: these locks are **not interchangeable**. Back to Basics and Winter Moon are land-based — they want a basic-heavy mana base and punish greedy lands. Damping Engine and Ward of Bones are *board-state* locks — they punish the player who is ahead, not the player who is behind, so they belong in decks that can stay fractionally behind on purpose (Zedruu, Kynaios & Tiro). Crawlspace and Umbilicus are taxes, not locks — they slow the table without stopping it, which is exactly the political profile your pods reward. Do not slot them as generic \"stax\" — each wants a different board state."
+        },
+        {
+          "type": "heading",
+          "text": "1b. Blue answers & taxes"
+        },
+        {
+          "type": "list",
+          "bullets": [
+            "**Counterbalance** (2) — reveal top card on opponent spell; counter it if MV matches. The deepest cut here: you paid $3.99 vs $5.49 Scryfall. Wants a tuned low curve and brainstorm effects.",
+            "**Voidslime** (4) — counter target spell, activated ability, or triggered ability. The broadest blue counter in the haul.",
+            "**Absorb** (3) — counter target spell, gain 3 life. Efficient life-gain mode matters in political pods.",
+            "**Hurkyl's Recall** (2) — return all artifacts a target player owns to hand. One-sided artifact bounce.",
+            "**Proliferate / copy support:** Starfield Vocalist (4, trigger doubler on ETB-triggered abilities, warp cost {1}{U}), Inevitable Betrayal (suspend 3, steal a creature — suspend means it is *not* cast, so it dodges Counterbalance).",
+            "**Card-selection stack:** Thought Scour (1, mill 2 + draw), Shadow Kin (4, flash; upkeep each player mills 3, exile a creature from your grave to grow), Fade Away (3, each creature's controller sacrifices a permanent or pays {1})."
+          ],
+          "numbered": [],
+          "paragraphs": []
+        },
+        {
+          "type": "heading",
+          "text": "1c. Extra-turn & permission payoffs"
+        },
+        {
+          "type": "list",
+          "bullets": [
+            "**Time Stretch** (10) — target player takes two extra turns. Your only CMC-10 card. It is a win condition, not an answer.",
+            "**Mind's Dilation** (7) — opponent's first spell each turn exiles their top card; you may cast it free if nonland.",
+            "**Moderation** (3, WU) — you cannot cast more than one spell each turn; each cast draws a card. A deckbuilding constraint, not a free cantrip.",
+            "**Assimilation Aegis** (3, WU equipment) — exile a creature until it leaves; attached creature gains hexproof."
+          ],
+          "numbered": [],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "2. Six new legends (second theme)",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Six legendary creatures, $0.49–$1.49 each — all cheap — is a deliberate brewing run:"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Card",
+            "Cost",
+            "Angle"
+          ],
+          "rows": [
+            {
+              "Card": "Volo, Itinerant Scholar",
+              "Cost": "2U",
+              "Angle": "ETB Journal token (hexproof, note creature types); cast-noted-type → copy the spell"
+            },
+            {
+              "Card": "Hanna, Ship's Navigator",
+              "Cost": "1WU",
+              "Angle": "{1}{W}{U} tap → return artifact/enchantment from graveyard to hand"
+            },
+            {
+              "Card": "The Necrobloom",
+              "Cost": "1WBG",
+              "Angle": "Landfall → 0/1 Plant tokens; 7+ differently-named lands → 2/2 black Spawn"
+            },
+            {
+              "Card": "Genku, Future Shaper",
+              "Cost": "2WU (foil)",
+              "Angle": "Nontoken permanent leaves → create token with those characteristics, one choice per turn"
+            },
+            {
+              "Card": "Kotis, Sibsig Champion",
+              "Cost": "BGU",
+              "Angle": "Once per turn, cast creature from graveyard by exiling 3 other cards as extra cost"
+            },
+            {
+              "Card": "Jackal, Genius Geneticist",
+              "Cost": "GU",
+              "Angle": "Cast creature with MV equal to Jackal's power → copy it, +1/+1 counter"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "The WU / GU overlap (Volo U, Hanna WU, Genku WU, Jackal GU) is the signal: this is stock for **Tam / Gor Muldrak / Ivy (GU)** and **Sokrates / Zedruu (WU/WUR)** first, not for a generic 5-colour pile. Necrobloom (WBG) is the only one that maps cleanly to **Wise Mothman (BGU)** and Morophon."
+        }
+      ]
+    },
+    {
+      "title": "3. Colourless & multicolour satellites",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Card",
+            "CMC",
+            "Role"
+          ],
+          "rows": [
+            {
+              "Card": "Bottled Cloister",
+              "CMC": "4",
+              "Role": "Opponents' upkeeps exile your hand face down; your upkeep returns it. Symmetric card-flow"
+            },
+            {
+              "Card": "Ersatz Gnomes",
+              "CMC": "3",
+              "Role": "Tap → target spell becomes colourless; tap → target permanent becomes colourless"
+            },
+            {
+              "Card": "Lotus Blossom",
+              "CMC": "2",
+              "Role": "Petal counters on upkeep; tap+sac → add X mana of one colour (X = petals)"
+            },
+            {
+              "Card": "Stone Calendar",
+              "CMC": "5",
+              "Role": "Spells you cast cost {1} less. **Caution: you paid $10.99; Scryfall lists no USD price (tix $0.04). Do not treat as a $10 card.**"
+            },
+            {
+              "Card": "Perilous Vault",
+              "CMC": "4",
+              "Role": "{5} tap exile → exile all nonland permanents"
+            },
+            {
+              "Card": "Aether Vial",
+              "CMC": "1",
+              "Role": "Charge counters on upkeep; tap → put creature with MV = counters into play"
+            },
+            {
+              "Card": "Skyclave Relic",
+              "CMC": "3",
+              "Role": "Kicker {3}; kicked → two tapped copies; tap → add one mana of any colour"
+            },
+            {
+              "Card": "Cryptic Gateway",
+              "CMC": "5",
+              "Role": "Tap two untapped creatures → put creature card from hand sharing a type with each into play"
+            },
+            {
+              "Card": "Phyrexian Metamorph",
+              "CMC": "4 (U/P)",
+              "Role": "Enter as copy of any artifact/creature (still a Phyrexian Shapeshifter)"
+            },
+            {
+              "Card": "Secret Plans",
+              "CMC": "GU",
+              "Role": "Face-down creatures +0/+1; face-up a permanent → draw a card"
+            },
+            {
+              "Card": "Regenerations Restored",
+              "CMC": "WU",
+              "Role": "Vanishing 12; each counter → exile opponent's artifact or enchantment"
+            },
+            {
+              "Card": "Inventive Iteration // Living Breakthrough",
+              "CMC": "4",
+              "Role": "Saga → 3/3 Moonfolk flier (image is front-face)"
+            },
+            {
+              "Card": "Fleetfoot Dancer",
+              "CMC": "1RGW",
+              "Role": "Trample, lifelink, haste (4/4)"
+            },
+            {
+              "Card": "Boil ×2",
+              "CMC": "4R",
+              "Role": "Destroy all Islands (the only red hate in the haul)"
+            },
+            {
+              "Card": "Exile",
+              "CMC": "2W",
+              "Role": "Exile target nonwhite attacking creature; gain life = its toughness"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Three observations:"
+        },
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "**Aether Vial vs Counterbalance is a pair, not a coincidence.** Vial cheats MV 1–3 creatures into play; Counterbalance counters MV-matched spells. Together they punish fast low-to-the-ground decks and reward a tuned curve. They belong together in one list, not split across two.",
+            "**Bottled Cloister and Mirror of Life Trapping are chaos, not control.** Cloister gives everyone a fresh hand each turn (readable, political, unpredictable). Mirror exiles cast creatures until it leaves — it is a *temporary* answer that returns opponents' creatures when it dies. Both are fun in exactly the pods you like, and both are dead in a high-power pod that needs determinism.",
+            "**Boil is the only card that is illegal in most of your decks.** R (red) identity locks it out of GU, BGU, WU, WUG, mono-U lists (see §4). It is a sideboard card for red-heavy metas, not a Commander staple here."
+          ],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "4. Alignment with your 12 active decks",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Legend: ✅ legal + on-theme · ⚠️ legal but off-plan · ❌ illegal (colour identity)"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Purchased card",
+            "Strongest fit",
+            "Also playable",
+            "Illegal in"
+          ],
+          "rows": [
+            {
+              "Purchased card": "Back to Basics, Counterbalance, Voidslime, Absorb, Hurkyl's Recall, Thought Scour, Fade Away, Mind's Dilation, Time Stretch, Starfield Vocalist, Phyrexian Metamorph, Volo, Thought Scour, Shadow Kin",
+              "Strongest fit": "**Eluge / Island, Pass** (mono-U control), **Sokrates** (WU), **Zedruu** (WUR), **Fantastic Four** (WURG), **Kynaios & Tiro** (WURG)",
+              "Also playable": "Tam, Gor Muldrak, Ivy, Ms. Bumbleflower (all GU/WUG)",
+              "Illegal in": "Jared (RGW, no blue), Wise Mothman* (BGU — no W/U issue, blue is legal; WU cards below are the illegal set)"
+            },
+            {
+              "Purchased card": "Hanna, Genku, Assimilation Aegis, Regenerations Restored, Moderation (WU)",
+              "Strongest fit": "**Sokrates, Zedruu, Fantastic Four, Kynaios & Tiro**",
+              "Also playable": "Morophon",
+              "Illegal in": "Tam, Gor, Ivy, Eluge, Ms. Bumbleflower, Wise Mothman"
+            },
+            {
+              "Purchased card": "Fleetfoot Dancer (RGW), Boil ×2 (R), Pandemonium (R)",
+              "Strongest fit": "**Jared** (RGW), **Morophon**",
+              "Also playable": "Kynaios & Tiro, Fantastic Four, Zedruu (R only)",
+              "Illegal in": "All GU / BGU / WU / mono-U lists"
+            },
+            {
+              "Purchased card": "Secret Plans, Jackal, Voidslime (GU)",
+              "Strongest fit": "**Tam, Gor Muldrak, Ivy**",
+              "Also playable": "Ms. Bumbleflower, Morophon",
+              "Illegal in": "Sokrates, Eluge, Wise Mothman, Jared"
+            },
+            {
+              "Purchased card": "Necrobloom, Kotis (WBG / BGU)",
+              "Strongest fit": "**Wise Mothman** (mill + landfall), **Morophon**",
+              "Also playable": "—",
+              "Illegal in": "Nearly everywhere else (only Morophon + Mothman fit both)"
+            },
+            {
+              "Purchased card": "All colourless (14): Bottled Cloister, Ersatz Gnomes, Mirror of Life Trapping, Winter Moon, Lotus Blossom, Stone Calendar, Damping Engine, Crawlspace, Ward of Bones, Perilous Vault, Aether Vial, Skyclave Relic, Cryptic Gateway, Umbilicus",
+              "Strongest fit": "Legal everywhere — strongest in **Zedruu** (Cloister, Mirror, Umbilicus politics), **Eluge** (Winter Moon), **Sokrates** (Crawlspace, Bottled Cloister)",
+              "Also playable": "Any of the 12",
+              "Illegal in": "—"
+            },
+            {
+              "Purchased card": "Exile, Earnest Fellowship, Inner Sanctum (W)",
+              "Strongest fit": "Zedruu, Sokrates, Fantastic Four, Kynaios & Tiro, Ms. Bumbleflower",
+              "Also playable": "Morophon",
+              "Illegal in": "GU / BGU / mono-U / Jared (Jared is RGW — W is legal there via 3-colour identity; check primer before slotting)"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "The cleanest mapping if you slot one purchase per deck priority:"
+        },
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "**Eluge (Island, Pass)** — Back to Basics, Counterbalance, Voidslime, Aether Vial. This is your lock-then-interact home.",
+            "**Sokrates (Card Draw Capitalism)** — Hanna, Crawlspace, Bottled Cloister, Umbilicus. Taxes that double as table talk.",
+            "**Zedruu** — Mirror of Life Trapping, Damping Engine, Ward of Bones, Exile. Reversible power — your signature.",
+            "**Tam / Gor Muldrak / Ivy (GU)** — Volo, Jackal, Secret Plans, Cryptic Gateway.",
+            "**Wise Mothman (Irradiated Mill)** — Necrobloom, Kotis, Shadow Kin.",
+            "**Jared (Kamikaze Highway)** — Fleetfoot Dancer, Pandemonium, Perilous Vault.",
+            "**Morophon (Changelings)** — Fleetfoot Dancer, Necrobloom, Kotis, Cryptic Gateway, Boil ×1."
+          ],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "5. Nuances worth surfacing",
+      "blocks": [
+        {
+          "type": "list",
+          "bullets": [
+            "**Your buy is a referendum on *keeping the table small*.** Five cards cap what opponents can untap, cast, or attack with. That is not power-maxy greedy — it is *negotiable* power, which is exactly the style your political pods reward.",
+            "**Price tells a story too.** You paid $27.99 for Ward of Bones (fair vs $29.80) and $15.99 for Crawlspace (over vs $8.89) — the expensive dollars went to the *lock* cards, not to the legends. The six legends cost $5.93 combined; the locks cost $59.95. You bought function over character this time, the reverse of 27 Nov.",
+            "**Old mechanics signal intent, not bulk.** Cumulative upkeep (Inner Sanctum), vanishing (Regenerations Restored), suspend (Inevitable Betrayal), warp (Starfield Vocalist), phyrexian mana (Phyrexian Metamorph), kicker (Skyclave Relic) — each is a *different* system. Do not expect them to synergise with each other; expect them to each want a dedicated build.",
+            "**Three cards are dead on arrival if you play high-power pods:** Stone Calendar (no current USD price — verify before trading), Earnest Fellowship (protection-from-colours needs a colours-matter meta), Inner Sanctum (cumulative upkeep — pay 2 life or lose it). Everything else has a stated home above."
+          ],
+          "numbered": [],
+          "paragraphs": []
+        }
+      ]
+    },
+    {
+      "title": "6. What I would slot first",
+      "blocks": [
+        {
+          "type": "list",
+          "bullets": [],
+          "numbered": [
+            "**Aether Vial → Eluge.** The only card whose ceiling is your board state, not its own text; pairs directly with Counterbalance.",
+            "**Back to Basics → Eluge.** One-sided lock in a mono-blue deck that can afford basics, and the reason to keep basics in the list.",
+            "**Phyrexian Metamorph → Zedruu / Morophon.** A second copy of your best artifact-or-creature, payable with life.",
+            "**Perilous Vault → Jared.** One-sided board wipe that does not hit your lands in monarch pods.",
+            "**Crawlspace → Sokrates.** The cheapest table-shaping tool you bought; legal everywhere and readable to new players."
+          ],
+          "paragraphs": []
+        }
+      ]
+    }
+  ],
+  "verification": "Verification: all 44 unique card names resolved via `scry name --exact` (Oracle text, CMC, type line, colour identity, Scryfall USD). Colour-identity legality checked against each commander's colour identity in the primer frontmatter (Sokrates WU, Morophon WUBRG, Tam GU, Gor Muldrak GU, Fantastic Four WURG, Island/Pass mono-U, Ms. Bumbleflower WUG, Ivy GU, Jared/Kamikaze Highway RGW, Kynaios & Tiro WURG, Wise Mothman BGU, Zedruu WUR). Deck slot suggestions are thematic fit, not audited 100-card builds — confirm against each primer's current list before cutting."
+}

@@ -1,0 +1,305 @@
+/* The Board — noir evidence desk / daylight canvas */
+:root {
+  --ink: #e8e2d4;
+  --ink-dim: #b8b0a0;
+  --panel: rgba(20, 18, 15, 0.82);
+  --panel-border: rgba(232, 226, 212, 0.14);
+  --accent: #c9a227;
+  --string: #c0392b;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body[data-mode='day'] {
+  --ink: #2c2a26;
+  --ink-dim: #6b675f;
+  --panel: rgba(252, 250, 245, 0.92);
+  --panel-border: rgba(44, 42, 38, 0.14);
+  --accent: #a07c1c;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root, .board-app {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--sans);
+}
+
+.canvas-wrap { position: absolute; inset: 0; }
+
+/* lamp-pool vignette + faint dot grid over the canvas, under the HUD */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 700px at 50% 38%, rgba(255, 214, 140, 0.07), transparent 70%),
+    radial-gradient(140% 110% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.42) 100%),
+    radial-gradient(rgba(232, 226, 212, 0.08) 1px, transparent 1.5px);
+  background-size: auto, auto, 28px 28px;
+}
+body[data-mode='day'] .vignette {
+  background:
+    radial-gradient(140% 110% at 50% 50%, transparent 65%, rgba(60, 55, 45, 0.12) 100%),
+    radial-gradient(rgba(44, 42, 38, 0.10) 1px, transparent 1.5px);
+  background-size: auto, 28px 28px;
+}
+
+/* ---------------------------------------------------------------- card face */
+.card-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #14120f;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+.card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+.card-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.card-badge.v-ok { border-color: #2ecc71; }
+.card-badge.v-warn { border-color: #e6b31e; }
+.card-badge.v-bad { border-color: #e74c3c; }
+.card-foil {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  font: 600 9px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffe9a8;
+  background: linear-gradient(120deg, rgba(120, 80, 200, 0.85), rgba(200, 120, 40, 0.85));
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+/* dossier (flipped) */
+.card-dossier {
+  background: #f4eee0;
+  color: #2c2a26;
+  padding: 12px 14px;
+  font-family: var(--serif);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card-dossier .d-name { font-weight: 700; font-size: 15px; line-height: 1.2; }
+.card-dossier .d-meta {
+  display: flex;
+  gap: 10px;
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a7a5c;
+}
+.card-dossier .d-role { font-size: 12px; line-height: 1.45; overflow: hidden; }
+.card-dossier .d-verdict {
+  margin-top: auto;
+  font: 600 11px/1.35 var(--sans);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.card-dossier .d-verdict.v-ok { background: #d9f2e2; color: #1c6b3e; }
+.card-dossier .d-verdict.v-warn { background: #f7ecd2; color: #7c5c12; }
+.card-dossier .d-verdict.v-bad { background: #f6dcd8; color: #8c2b1e; }
+
+/* ---------------------------------------------------------------- deck face */
+.deck-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(12, 11, 9, 0.55);
+  border: 1px solid rgba(232, 226, 212, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+body[data-mode='day'] .deck-face {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(44, 42, 38, 0.2);
+}
+.deck-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.92) brightness(0.92);
+}
+.deck-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 12px 10px;
+  background: linear-gradient(transparent, rgba(8, 7, 6, 0.88) 60%);
+  color: var(--ink);
+}
+.deck-name { font: 700 13px/1.2 var(--serif); }
+.deck-cmdr { font: 400 10px/1.4 var(--sans); color: var(--ink-dim); }
+.deck-pips { display: flex; gap: 4px; margin-top: 5px; }
+.pip {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font: 700 8px/15px var(--sans);
+  text-align: center;
+  color: #14120f;
+}
+.pip-W { background: #f0e6c8; }
+.pip-U { background: #6fa8dc; }
+.pip-B { background: #8a7f9b; color: #eee; }
+.pip-R { background: #d9645c; }
+.pip-G { background: #7bb661; }
+
+/* ---------------------------------------------------------------------- HUD
+   Panels now live inside tldraw (TopPanel / SharePanel / NavigationPanel)
+   so they share layout, collapse on mobile, and never need z-index hacks. */
+
+.board-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  margin-top: 8px;
+  max-width: min(900px, 90vw);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  pointer-events: all;
+}
+.hud-title { font: 700 15px/1 var(--serif); display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.hud-title .mark { color: var(--accent); }
+.hud-title .sub { font: 400 11px/1 var(--sans); color: var(--ink-dim); }
+
+.case-switch { display: flex; gap: 6px; }
+.case-switch button, .board-share button, .board-queue button {
+  font: 600 11px/1 var(--sans);
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.case-switch button.on, .board-share button.on, .board-spotlight button.on {
+  background: var(--accent);
+  color: #14120f;
+  border-color: var(--accent);
+}
+
+.hud-stats {
+  display: flex;
+  gap: 14px;
+  font: 400 11px/1 var(--sans);
+  color: var(--ink-dim);
+  overflow: hidden;
+  flex: 1;
+  white-space: nowrap;
+}
+.hud-stats b { color: var(--ink); font-weight: 600; }
+
+.board-share {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  margin-right: 8px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  pointer-events: all;
+}
+
+.board-spotlight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  max-width: min(640px, 60vw);
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  pointer-events: all;
+}
+.board-spotlight .label {
+  font: 600 9px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.board-spotlight button {
+  font: 600 11px/1 var(--sans);
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.board-spotlight button.clear { border-style: dashed; color: var(--ink-dim); }
+
+.board-queue {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-height: 62vh;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 16px;
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+}
+.board-queue h3 {
+  margin: 0 0 10px;
+  font: 700 13px/1.2 var(--serif);
+  letter-spacing: 0.02em;
+}
+.board-queue ol { margin: 0; padding-left: 18px; }
+.board-queue li { margin-bottom: 8px; }
+.board-queue li button {
+  text-align: left;
+  width: 100%;
+  border-radius: 8px;
+  padding: 8px 10px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.board-queue li button:hover { border-color: var(--accent); }

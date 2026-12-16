@@ -1,0 +1,2118 @@
+[
+ {
+  "name": "Riptide Entrancer",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Creature — Human Wizard",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, gain control of target creature that player controls. (This effect lasts indefinitely.)\nMorph {U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "prices": {
+   "usd": 1.4,
+   "usd_foil": 9.66
+  },
+  "theme": "Steal & bounce",
+  "role": "Combat damage → permanently steal that creature",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/01 - Riptide Entrancer.jpg"
+ },
+ {
+  "name": "Chromeshell Crab",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 5.0,
+  "type_line": "Creature — Crab Beast",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Morph {4}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhen this creature is turned face up, you may exchange control of target creature you control and target creature an opponent controls.",
+  "prices": {
+   "usd": 0.45,
+   "usd_foil": null
+  },
+  "theme": "Steal & bounce",
+  "role": "Morph (4U) → swap any creature you control with any opponent's",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/02 - Chromeshell Crab.jpg"
+ },
+ {
+  "name": "Overtaker",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Creature — Merfolk Spellshaper",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "{3}{U}, {T}, Discard a card: Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn.",
+  "prices": {
+   "usd": 0.66,
+   "usd_foil": 8.71
+  },
+  "theme": "Steal & bounce",
+  "role": "3U, tap, discard → steal till end of turn + haste",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/03 - Overtaker.jpg"
+ },
+ {
+  "name": "Callous Oppressor",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Creature — Octopus",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "You may choose not to untap this creature during your untap step.\nAs this creature enters, an opponent chooses a creature type.\n{T}: Gain control of target creature that isn't of the chosen type for as long as this creature remains tapped.",
+  "prices": {
+   "usd": 1.59,
+   "usd_foil": 12.83
+  },
+  "theme": "Steal & bounce",
+  "role": "Tap → steal any creature not of the chosen type, while it stays tapped",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/04 - Callous Oppressor.jpg"
+ },
+ {
+  "name": "Cephalid Constable",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Creature — Octopus Wizard",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Whenever this creature deals combat damage to a player, return up to that many target permanents that player controls to their owner's hand.",
+  "prices": {
+   "usd": 5.53,
+   "usd_foil": 13.17
+  },
+  "theme": "Steal & bounce",
+  "role": "Combat damage → bounce up to that many permanents",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/05 - Cephalid Constable.jpg"
+ },
+ {
+  "name": "Chamber of Manipulation",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": true,
+  "cmc": 4.0,
+  "type_line": "Enchantment — Aura",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Enchant land\nEnchanted land has \"{T}, Discard a card: Gain control of target creature until end of turn.\"",
+  "prices": {
+   "usd": 0.99,
+   "usd_foil": 12.5
+  },
+  "theme": "Steal & bounce",
+  "role": "Enchant land → land taps to steal till end of turn",
+  "units": [],
+  "purchase_price": 11.99,
+  "image": "assets/cards/2026-11-27/06 - Chamber of Manipulation.jpg"
+ },
+ {
+  "name": "Boomerang",
+  "haul": "2026-11-27",
+  "qty": 2,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Return target permanent to its owner's hand.",
+  "prices": {
+   "usd": null,
+   "usd_foil": null
+  },
+  "theme": "Steal & bounce",
+  "role": "Bounce any permanent",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/07 - Boomerang.jpg"
+ },
+ {
+  "name": "Champion's Victory",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nReturn target attacking creature to its owner's hand.",
+  "prices": {
+   "usd": 14.2,
+   "usd_foil": null
+  },
+  "theme": "Steal & bounce",
+  "role": "Bounce an attacker, only if you'd been attacked this step",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/08 - Champion's Victory.jpg"
+ },
+ {
+  "name": "Dissipation Field",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Whenever a permanent deals damage to you, return it to its owner's hand.",
+  "prices": {
+   "usd": 3.53,
+   "usd_foil": null
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(4) any permanent that damages you bounces. Symbiotic with Zedruu/giveaway politics: damage-based removal becomes your bounce suite.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/09 - Dissipation Field.jpg"
+ },
+ {
+  "name": "Cloud Cover",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Whenever another permanent you control becomes the target of a spell or ability an opponent controls, you may return that permanent to its owner's hand.",
+  "prices": {
+   "usd": 2.25,
+   "usd_foil": 24.86
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(2WU) bounce your own permanent when targeted. **WU identity only** — see §4.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/10 - Cloud Cover.jpg"
+ },
+ {
+  "name": "Chill",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Red spells cost {2} more to cast.",
+  "prices": {
+   "usd": 2.05,
+   "usd_foil": null
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(2) red spells cost {2} more. Narrow but real in mono-red metas.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/11 - Chill.jpg"
+ },
+ {
+  "name": "Embargo",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Nonland permanents don't untap during their controllers' untap steps.\nAt the beginning of your upkeep, you lose 2 life.",
+  "prices": {
+   "usd": 1.23,
+   "usd_foil": 19.48
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(4) nonlands don't untap, you pay 2 life/upkeep. Close to a one-sided lock in Eluge (your board holds a one-turn muster via \"don't untap\" + flash); dangerous to cast for tempo, best as a pillowfort endgame piece.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/12 - Embargo.jpg"
+ },
+ {
+  "name": "Balance of Power",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 5.0,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "If target opponent has more cards in hand than you, draw cards equal to the difference.",
+  "prices": {
+   "usd": 0.28,
+   "usd_foil": null
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(5) catch-up draw off the opponent's hand-size lead. Fits Sokrates (Card Draw Capitalism) and Kynaios/Tiro tax-garden perfectly.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/13 - Balance of Power.jpg"
+ },
+ {
+  "name": "Crystal Spray",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Change the text of target spell or permanent by replacing all instances of one color word with another or one basic land type with another until end of turn.\nDraw a card.",
+  "prices": {
+   "usd": 9.44,
+   "usd_foil": 62.17
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(3) text-change color/land words + draw. The hidden gem: it is the only colour-word-hate removal here (turn \"black\" protection into \"white\", etc.) and its draw means it cycles in any blue list.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/14 - Crystal Spray.jpg"
+ },
+ {
+  "name": "Artificial Evolution",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Change the text of target spell or permanent by replacing all instances of one creature type with another. The new creature type can't be Wall. (This effect lasts indefinitely.)",
+  "prices": {
+   "usd": 5.08,
+   "usd_foil": 38.62
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(1) change creature type indefinitely. Changeling enabler — see §2.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/15 - Artificial Evolution.jpg"
+ },
+ {
+  "name": "Mirage Mirror",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "{2}: This artifact becomes a copy of target artifact, creature, enchantment, or land until end of turn.",
+  "prices": {
+   "usd": 0.37,
+   "usd_foil": null
+  },
+  "theme": "Copy / mimicry cluster",
+  "role": "(3, colourless) becomes a copy of any artifact/creature/enchantment/land till end of turn. Universal everywhere; strongest in Ivy (needs a {2} \"copy this turn\" that also copies your own best permanent).",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/16 - Mirage Mirror.jpg"
+ },
+ {
+  "name": "Thespian's Stage",
+  "haul": "2026-11-27",
+  "qty": 3,
+  "foil": false,
+  "cmc": 0.0,
+  "type_line": "Land",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}: This land becomes a copy of target land, except it has this ability.",
+  "prices": {
+   "usd": 0.52,
+   "usd_foil": 2.11
+  },
+  "theme": "Copy / mimicry cluster",
+  "role": "(0, colourless) copies any land. The only card you bought in triplicate, and the deepest cut: Stage is a **second copy of your best land** (Command Tower, bounce land, and in a landfall deck, a second Kynaios/Tiro activation). Three copies suggests you intend one per land-heavy deck.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/17 - Thespian's Stage.jpg"
+ },
+ {
+  "name": "Gogo, Master of Mimicry",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Wizard",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "{X}{X}, {T}: Copy target activated or triggered ability you control X times. You may choose new targets for the copies. This ability can't be copied and X can't be 0. (Mana abilities can't be targeted.)",
+  "prices": {
+   "usd": 3.59,
+   "usd_foil": 5.64
+  },
+  "theme": "Copy / mimicry cluster",
+  "role": "(2U) {X}{X}, tap → copy target activated/triggered ability X times. The only card here that copies *abilities rather than permanents*. Perfect for Ivy and Ms. Bumbleflower (triggered-ability density), serviceable for Gor Muldrak (trigger doubling via X=2+).",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/18 - Gogo, Master of Mimicry.jpg"
+ },
+ {
+  "name": "Harness Infinity",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 7.0,
+  "type_line": "Instant",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "oracle_text": "Exchange your hand and graveyard.\nExile Harness Infinity.",
+  "prices": {
+   "usd": 0.38,
+   "usd_foil": 0.45
+  },
+  "theme": "Copy / mimicry cluster",
+  "role": "(3BBGGG) exchange hand and graveyard. Not a copy effect per se but the same philosophy: your graveyard becomes your library. **Only legal in Morophon and Wise Mothman** (§4). In Mothman this is a one-card mill engine: dump a radiated-mill graveyard into hand, then re-mill it.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/19 - Harness Infinity.jpg"
+ },
+ {
+  "name": "Lux Cannon",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "{T}: Put a charge counter on this artifact.\n{T}, Remove three charge counters from this artifact: Destroy target permanent.",
+  "prices": {
+   "usd": 0.31,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Tap → charge counter; 3 counters → destroy any permanent",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/20 - Lux Cannon.jpg"
+ },
+ {
+  "name": "Culling Scales",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "At the beginning of your upkeep, destroy target nonland permanent with the lowest mana value. (If two or more permanents are tied for lowest, target any one of them.)",
+  "prices": {
+   "usd": 0.37,
+   "usd_foil": 3.85
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Upkeep → destroy the lowest-MV nonland permanent (anyone's)",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/21 - Culling Scales.jpg"
+ },
+ {
+  "name": "The Guardian of Forever",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact Creature — Construct",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Defender\n{4}, Sacrifice another nontoken creature: Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+  "prices": {
+   "usd": 0.45,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Defender 0/6; sac a nontoken creature → it returns at next end step (Legends)",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/22 - The Guardian of Forever.jpg"
+ },
+ {
+  "name": "Orcrist, Goblin-cleaver",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Legendary Artifact — Equipment",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Equipped creature gets +2/+2 and has trample.\nWhenever equipped creature deals combat damage to a player, choose a creature type. Create a Treasure token for each creature you control of that type.\nEquip {3}",
+  "prices": {
+   "usd": 7.49,
+   "usd_foil": 8.26
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Equipment; on combat damage choose a creature type → treasure token per creature of that type. **Your priciest card ($15.99)**",
+  "units": [],
+  "purchase_price": 15.99,
+  "image": "assets/cards/2026-11-27/23 - Orcrist, Goblin-cleaver.jpg"
+ },
+ {
+  "name": "Grim Feast",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "B",
+   "G"
+  ],
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "oracle_text": "At the beginning of your upkeep, this enchantment deals 1 damage to you.\nWhenever a creature is put into an opponent's graveyard from the battlefield, you gain life equal to its toughness.",
+  "prices": {
+   "usd": 7.14,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Upkeep: 1 damage to you; gain life = toughness when a creature dies in an opponent's graveyard",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/24 - Grim Feast.jpg"
+ },
+ {
+  "name": "Yavimaya Elder",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Creature — Human Druid",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "oracle_text": "When this creature dies, you may search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\n{2}, Sacrifice this creature: Draw a card.",
+  "prices": {
+   "usd": 0.19,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Dies → tutor 2 basics; sac → draw",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/25 - Yavimaya Elder.jpg"
+ },
+ {
+  "name": "David and Carol Marcus, Creators",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": true,
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Scientist",
+  "colors": [
+   "G"
+  ],
+  "color_identity": [
+   "G"
+  ],
+  "oracle_text": "When David and Carol Marcus enter, create a tapped Planet land token named New Planet with \"{T}: Add one mana of any color.\"",
+  "prices": {
+   "usd": 0.21,
+   "usd_foil": 0.26
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "ETB → tapped Planet land token (any colour)",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/26 - David and Carol Marcus, Creators.jpg"
+ },
+ {
+  "name": "Shu General",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+  "prices": {
+   "usd": null,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Vigilance + horsemanship (\"can't be blocked except by horsemanship\")",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/27 - Shu General.jpg"
+ },
+ {
+  "name": "Yuan Shao's Infantry",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Creature — Human Soldier",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "Whenever this creature attacks alone, this creature can't be blocked this combat.",
+  "prices": {
+   "usd": 7.44,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "\"Can't be blocked if it attacks alone\"",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/28 - Yuan Shao's Infantry.jpg"
+ },
+ {
+  "name": "Lwaxana Troi, Charming Guest",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Betazoid Advisor",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "You may choose not to untap Lwaxana Troi during your untap step.\n{2}, {T}: Choose another target creature you control. For as long as Lwaxana Troi remains tapped, if a triggered ability of that creature triggers, that ability triggers an additional time.",
+  "prices": {
+   "usd": 0.74,
+   "usd_foil": 1.27
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Optional untap; 2R tap → target creature's triggered ability triggers an extra time (Lwaxana stays tapped)",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/29 - Lwaxana Troi, Charming Guest.jpg"
+ },
+ {
+  "name": "Sacred Ground",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield, return that card to the battlefield.",
+  "prices": {
+   "usd": 0.8,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Land milled by opponents returns to battlefield",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/30 - Sacred Ground.jpg"
+ },
+ {
+  "name": "Circle of Protection: Black",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "{1}: The next time a black source of your choice would deal damage to you this turn, prevent that damage.",
+  "prices": {
+   "usd": 0.26,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Prevent black-source damage",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/31 - Circle of Protection: Black.jpg"
+ },
+ {
+  "name": "Demystify",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Destroy target enchantment.",
+  "prices": {
+   "usd": 0.04,
+   "usd_foil": 0.31
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Destroy enchantment",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/32 - Demystify.jpg"
+ },
+ {
+  "name": "Teferi's Imp",
+  "haul": "2026-11-27",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Creature — Imp",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Flying\nPhasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nWhenever this creature phases out, discard a card.\nWhenever this creature phases in, draw a card.",
+  "prices": {
+   "usd": 2.56,
+   "usd_foil": null
+  },
+  "theme": "Morph / phasing",
+  "role": "Phasing — discard out / draw in; cheap blue evasion that doubles as card selection.",
+  "units": [],
+  "purchase_price": null,
+  "image": "assets/cards/2026-11-27/33 - Teferi's Imp.jpg"
+ },
+ {
+  "name": "Back to Basics",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Nonbasic lands don't untap during their controllers' untap steps.",
+  "prices": {
+   "usd": 5.64,
+   "usd_foil": 9.49
+  },
+  "theme": "Lock pieces",
+  "role": "Nonbasic lands do not untap",
+  "units": [
+   {
+    "set": "uma",
+    "num": "46",
+    "foil": false,
+    "price": 6.49
+   }
+  ],
+  "purchase_price": 6.49,
+  "image": "assets/cards/2026-12-13/30 - Back to Basics (uma 46).jpg"
+ },
+ {
+  "name": "Winter Moon",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Players can't untap more than one nonbasic land during their untap steps.",
+  "prices": {
+   "usd": 0.75,
+   "usd_foil": 0.98
+  },
+  "theme": "Lock pieces",
+  "role": "Players cannot untap more than one nonbasic land",
+  "units": [
+   {
+    "set": "mh3",
+    "num": "213",
+    "foil": false,
+    "price": 1.29
+   }
+  ],
+  "purchase_price": 1.29,
+  "image": "assets/cards/2026-12-13/12 - Winter Moon (mh3 213).jpg"
+ },
+ {
+  "name": "Damping Engine",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "A player who controls more permanents than each other player can't play lands or cast artifact, creature, or enchantment spells. That player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn.",
+  "prices": {
+   "usd": 1.15,
+   "usd_foil": 22.99
+  },
+  "theme": "Lock pieces",
+  "role": "Player with more permanents than each other player cannot play lands or cast artifact/creature/enchantment spells",
+  "units": [
+   {
+    "set": "ulg",
+    "num": "124",
+    "foil": false,
+    "price": 1.29
+   }
+  ],
+  "purchase_price": 1.29,
+  "image": "assets/cards/2026-12-13/26 - Damping Engine (ulg 124).jpg"
+ },
+ {
+  "name": "Ward of Bones",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 6.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Each opponent who controls more creatures than you can't cast creature spells. The same is true for artifacts and enchantments.\nEach opponent who controls more lands than you can't play lands.",
+  "prices": {
+   "usd": 29.8,
+   "usd_foil": 89
+  },
+  "theme": "Lock pieces",
+  "role": "Each opponent who controls more creatures than you cannot cast creatures; same for artifacts/enchantments",
+  "units": [
+   {
+    "set": "eve",
+    "num": "174",
+    "foil": false,
+    "price": 27.99
+   }
+  ],
+  "purchase_price": 27.99,
+  "image": "assets/cards/2026-12-13/28 - Ward of Bones (eve 174).jpg"
+ },
+ {
+  "name": "Crawlspace",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "No more than two creatures can attack you each combat.",
+  "prices": {
+   "usd": 8.89,
+   "usd_foil": 10.6
+  },
+  "theme": "Lock pieces",
+  "role": "No more than two creatures can attack you each combat",
+  "units": [
+   {
+    "set": "c13",
+    "num": "240",
+    "foil": false,
+    "price": 15.99
+   }
+  ],
+  "purchase_price": 15.99,
+  "image": "assets/cards/2026-12-13/27 - Crawlspace (c13 240).jpg"
+ },
+ {
+  "name": "Umbilicus",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "At the beginning of each player's upkeep, that player may pay 2 life. If they don't, they return a permanent they control to its owner's hand.",
+  "prices": {
+   "usd": 0.36,
+   "usd_foil": 0.32
+  },
+  "theme": "Lock pieces",
+  "role": "Each player on upkeep pays 2 life or returns a permanent to hand",
+  "units": [
+   {
+    "set": "dmr",
+    "num": "237",
+    "foil": false,
+    "price": 0.59
+   }
+  ],
+  "purchase_price": 0.59,
+  "image": "assets/cards/2026-12-13/43 - Umbilicus (dmr 237).jpg"
+ },
+ {
+  "name": "Pandemonium",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "Whenever a creature enters, that creature's controller may have it deal damage equal to its power to any target of their choice.",
+  "prices": {
+   "usd": null,
+   "usd_foil": null
+  },
+  "theme": "Lock pieces",
+  "role": "Whenever a creature enters, its controller may deal damage equal to its power to any target",
+  "units": [
+   {
+    "set": "plst",
+    "num": "TPR-149",
+    "foil": false,
+    "price": 1.79
+   }
+  ],
+  "purchase_price": 1.79,
+  "image": "assets/cards/2026-12-13/24 - Pandemonium (plst TPR-149).jpg"
+ },
+ {
+  "name": "Earnest Fellowship",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Each creature has protection from each of its colors.",
+  "prices": {
+   "usd": 1.57,
+   "usd_foil": 16.99
+  },
+  "theme": "Lock pieces",
+  "role": "Each creature has protection from each of its colours",
+  "units": [
+   {
+    "set": "ody",
+    "num": "21",
+    "foil": false,
+    "price": 1.79
+   }
+  ],
+  "purchase_price": 1.79,
+  "image": "assets/cards/2026-12-13/22 - Earnest Fellowship (ody 21).jpg"
+ },
+ {
+  "name": "Mirror of Life Trapping",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Whenever a creature enters, if it was cast, exile it, then return all other permanent cards exiled with this artifact to the battlefield under their owners' control.",
+  "prices": {
+   "usd": 0.33,
+   "usd_foil": 0.31
+  },
+  "theme": "Lock pieces",
+  "role": "Cast creatures get exiled; they only return when this leaves",
+  "units": [
+   {
+    "set": "clb",
+    "num": "326",
+    "foil": false,
+    "price": 0.49
+   }
+  ],
+  "purchase_price": 0.49,
+  "image": "assets/cards/2026-12-13/11 - Mirror of Life Trapping (clb 326).jpg"
+ },
+ {
+  "name": "Counterbalance",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card.",
+  "prices": {
+   "usd": 5.49,
+   "usd_foil": 92
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(2) reveal top card on opponent spell; counter it if MV matches. The deepest cut here: you paid $3.99 vs $5.49 Scryfall. Wants a tuned low curve and brainstorm effects.",
+  "units": [
+   {
+    "set": "mb2",
+    "num": "157",
+    "foil": false,
+    "price": 3.99
+   }
+  ],
+  "purchase_price": 3.99,
+  "image": "assets/cards/2026-12-13/36 - Counterbalance (mb2 157).jpg"
+ },
+ {
+  "name": "Voidslime",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "oracle_text": "Counter target spell, activated ability, or triggered ability. (Mana abilities can't be targeted.)",
+  "prices": {
+   "usd": 0.53,
+   "usd_foil": 0.65
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(4) counter target spell, activated ability, or triggered ability. The broadest blue counter in the haul.",
+  "units": [
+   {
+    "set": "rvr",
+    "num": "388",
+    "foil": false,
+    "price": 0.69
+   }
+  ],
+  "purchase_price": 0.69,
+  "image": "assets/cards/2026-12-13/16 - Voidslime (rvr 388).jpg"
+ },
+ {
+  "name": "Absorb",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Counter target spell. You gain 3 life.",
+  "prices": {
+   "usd": 0.38,
+   "usd_foil": 0.44
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(3) counter target spell, gain 3 life. Efficient life-gain mode matters in political pods.",
+  "units": [
+   {
+    "set": "dmr",
+    "num": "354",
+    "foil": false,
+    "price": 0.59
+   }
+  ],
+  "purchase_price": 0.59,
+  "image": "assets/cards/2026-12-13/15 - Absorb (dmr 354).jpg"
+ },
+ {
+  "name": "Hurkyl's Recall",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Return all artifacts target player owns to their hand.",
+  "prices": {
+   "usd": 1.24,
+   "usd_foil": 14.87
+  },
+  "theme": "Blue answers & taxes",
+  "role": "(2) return all artifacts a target player owns to hand. One-sided artifact bounce.",
+  "units": [
+   {
+    "set": "4ed",
+    "num": "77",
+    "foil": false,
+    "price": 1.29
+   }
+  ],
+  "purchase_price": 1.29,
+  "image": "assets/cards/2026-12-13/18 - Hurkyl's Recall (4ed 77).jpg"
+ },
+ {
+  "name": "Time Stretch",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 10.0,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Target player takes two extra turns after this one.",
+  "prices": {
+   "usd": 5.64,
+   "usd_foil": 5.82
+  },
+  "theme": "Extra-turn & permission payoffs",
+  "role": "(10) target player takes two extra turns. Your only CMC-10 card. It is a win condition, not an answer.",
+  "units": [
+   {
+    "set": "ody",
+    "num": "108",
+    "foil": false,
+    "price": 6.49
+   }
+  ],
+  "purchase_price": 6.49,
+  "image": "assets/cards/2026-12-13/35 - Time Stretch (ody 108).jpg"
+ },
+ {
+  "name": "Mind's Dilation",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 7.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Whenever an opponent casts their first spell each turn, that player exiles the top card of their library. If it's a nonland card, you may cast it without paying its mana cost.",
+  "prices": {
+   "usd": 3.87,
+   "usd_foil": null
+  },
+  "theme": "Extra-turn & permission payoffs",
+  "role": "(7) opponent's first spell each turn exiles their top card; you may cast it free if nonland.",
+  "units": [
+   {
+    "set": "otc",
+    "num": "101",
+    "foil": false,
+    "price": 4.49
+   }
+  ],
+  "purchase_price": 4.49,
+  "image": "assets/cards/2026-12-13/39 - Mind's Dilation (otc 101).jpg"
+ },
+ {
+  "name": "Moderation",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "You can't cast more than one spell each turn.\nWhenever you cast a spell, draw a card.",
+  "prices": {
+   "usd": 0.22,
+   "usd_foil": 0.28
+  },
+  "theme": "Extra-turn & permission payoffs",
+  "role": "(3, WU) you cannot cast more than one spell each turn; each cast draws a card. A deckbuilding constraint, not a free cantrip.",
+  "units": [
+   {
+    "set": "mh2",
+    "num": "371",
+    "foil": false,
+    "price": 0.49
+   }
+  ],
+  "purchase_price": 0.49,
+  "image": "assets/cards/2026-12-13/44 - Moderation (mh2 371).jpg"
+ },
+ {
+  "name": "Assimilation Aegis",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Artifact — Equipment",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "When this Equipment enters, exile up to one target creature until this Equipment leaves the battlefield.\nWhenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, that creature becomes a copy of a creature card exiled with this Equipment.\nEquip {2}",
+  "prices": {
+   "usd": 0.4,
+   "usd_foil": 0.45
+  },
+  "theme": "Extra-turn & permission payoffs",
+  "role": "(3, WU equipment) exile a creature until it leaves; attached creature gains hexproof.",
+  "units": [
+   {
+    "set": "otj",
+    "num": "192",
+    "foil": false,
+    "price": 0.99
+   }
+  ],
+  "purchase_price": 0.99,
+  "image": "assets/cards/2026-12-13/13 - Assimilation Aegis (otj 192).jpg"
+ },
+ {
+  "name": "Volo, Itinerant Scholar",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Wizard",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "When Volo enters, create Volo's Journal, a legendary colorless Book artifact token with hexproof and \"Whenever you cast a creature spell, note one of its creature types that hasn't been noted for Volo's Journal.\"\n{2}, {T}: Draw a card for each creature type noted for target permanent you control named Volo's Journal.\nChoose a Background",
+  "prices": {
+   "usd": 0.4,
+   "usd_foil": 0.75
+  },
+  "theme": "Six new legends",
+  "role": "ETB Journal token (hexproof, note creature types); cast-noted-type → copy the spell",
+  "units": [
+   {
+    "set": "clb",
+    "num": "103",
+    "foil": false,
+    "price": 0.99
+   }
+  ],
+  "purchase_price": 0.99,
+  "image": "assets/cards/2026-12-13/01 - Volo, Itinerant Scholar (clb 103).jpg"
+ },
+ {
+  "name": "Hanna, Ship's Navigator",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Human Artificer",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "{1}{W}{U}, {T}: Return target artifact or enchantment card from your graveyard to your hand.",
+  "prices": {
+   "usd": 0.37,
+   "usd_foil": 0.41
+  },
+  "theme": "Six new legends",
+  "role": "{1}{W}{U} tap → return artifact/enchantment from graveyard to hand",
+  "units": [
+   {
+    "set": "nec",
+    "num": "139",
+    "foil": false,
+    "price": 0.69
+   }
+  ],
+  "purchase_price": 0.69,
+  "image": "assets/cards/2026-12-13/05 - Hanna, Ship's Navigator (nec 139).jpg"
+ },
+ {
+  "name": "The Necrobloom",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Plant",
+  "colors": [
+   "B",
+   "G",
+   "W"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "W"
+  ],
+  "oracle_text": "Landfall — Whenever a land you control enters, create a 0/1 green Plant creature token. If you control seven or more lands with different names, create a 2/2 black Zombie creature token instead.\nLand cards in your graveyard have dredge 2. (You may return a land card from your graveyard to your hand and mill two cards instead of drawing a card.)",
+  "prices": {
+   "usd": 0.36,
+   "usd_foil": 0.36
+  },
+  "theme": "Six new legends",
+  "role": "Landfall → 0/1 Plant tokens; 7+ differently-named lands → 2/2 black Spawn",
+  "units": [
+   {
+    "set": "mh3",
+    "num": "378",
+    "foil": false,
+    "price": 1.49
+   }
+  ],
+  "purchase_price": 1.49,
+  "image": "assets/cards/2026-12-13/07 - The Necrobloom (mh3 378).jpg"
+ },
+ {
+  "name": "Genku, Future Shaper",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": true,
+  "cmc": 4.0,
+  "type_line": "Legendary Creature — Moonfolk Wizard",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Whenever another nontoken permanent you control leaves the battlefield, choose one that hasn't been chosen this turn. Create a creature token with those characteristics.\n• 2/2 white Fox with vigilance.\n• 1/2 blue Moonfolk with flying.\n• 1/1 black Rat with lifelink.\n{3}{W}{U}: Put a +1/+1 counter on each creature you control.",
+  "prices": {
+   "usd": 0.21,
+   "usd_foil": 0.26
+  },
+  "theme": "Six new legends",
+  "role": "Nontoken permanent leaves → create token with those characteristics, one choice per turn",
+  "units": [
+   {
+    "set": "mh3",
+    "num": "373",
+    "foil": true,
+    "price": 0.79
+   }
+  ],
+  "purchase_price": 0.79,
+  "image": "assets/cards/2026-12-13/08 - Genku, Future Shaper (mh3 373).jpg"
+ },
+ {
+  "name": "Kotis, Sibsig Champion",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Legendary Creature — Zombie Warrior",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "B",
+   "G",
+   "U"
+  ],
+  "oracle_text": "Once during each of your turns, you may cast a creature spell from your graveyard by exiling three other cards from your graveyard in addition to paying its other costs.\nWhenever one or more creatures you control enter, if one or more of them entered from a graveyard or was cast from a graveyard, put two +1/+1 counters on Kotis.",
+  "prices": {
+   "usd": 0.39,
+   "usd_foil": 0.35
+  },
+  "theme": "Six new legends",
+  "role": "Once per turn, cast creature from graveyard by exiling 3 other cards as extra cost",
+  "units": [
+   {
+    "set": "tdc",
+    "num": "5",
+    "foil": false,
+    "price": 1.29
+   }
+  ],
+  "purchase_price": 1.29,
+  "image": "assets/cards/2026-12-13/09 - Kotis, Sibsig Champion (tdc 5).jpg"
+ },
+ {
+  "name": "Jackal, Genius Geneticist",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Legendary Creature — Human Scientist Villain",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "oracle_text": "Trample\nWhenever you cast a creature spell with mana value equal to Jackal's power, copy that spell, except the copy isn't legendary. Then put a +1/+1 counter on Jackal. (The copy becomes a token.)",
+  "prices": {
+   "usd": 0.29,
+   "usd_foil": 0.34
+  },
+  "theme": "Six new legends",
+  "role": "Cast creature with MV equal to Jackal's power → copy it, +1/+1 counter",
+  "units": [
+   {
+    "set": "spm",
+    "num": "131",
+    "foil": false,
+    "price": 0.49
+   }
+  ],
+  "purchase_price": 0.49,
+  "image": "assets/cards/2026-12-13/10 - Jackal, Genius Geneticist (spm 131).jpg"
+ },
+ {
+  "name": "Bottled Cloister",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "At the beginning of each opponent's upkeep, exile all cards from your hand face down.\nAt the beginning of your upkeep, return all cards you own exiled with this artifact to your hand, then draw a card.",
+  "prices": {
+   "usd": 0.34,
+   "usd_foil": 0.32
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Opponents' upkeeps exile your hand face down; your upkeep returns it. Symmetric card-flow",
+  "units": [
+   {
+    "set": "rav",
+    "num": "256",
+    "foil": false,
+    "price": 0.49
+   }
+  ],
+  "purchase_price": 0.49,
+  "image": "assets/cards/2026-12-13/02 - Bottled Cloister (rav 256).jpg"
+ },
+ {
+  "name": "Ersatz Gnomes",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Artifact Creature — Gnome",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "{T}: Target spell becomes colorless.\n{T}: Target permanent becomes colorless until end of turn.",
+  "prices": {
+   "usd": 0.19,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Tap → target spell becomes colourless; tap → target permanent becomes colourless",
+  "units": [
+   {
+    "set": "mir",
+    "num": "301",
+    "foil": false,
+    "price": 0.35
+   }
+  ],
+  "purchase_price": 0.35,
+  "image": "assets/cards/2026-12-13/03 - Ersatz Gnomes (mir 301).jpg"
+ },
+ {
+  "name": "Lotus Blossom",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "At the beginning of your upkeep, you may put a petal counter on this artifact.\n{T}, Sacrifice this artifact: Add X mana of any one color, where X is the number of petal counters on this artifact.",
+  "prices": {
+   "usd": 0.4,
+   "usd_foil": 0.4
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Petal counters on upkeep; tap+sac → add X mana of one colour (X = petals)",
+  "units": [
+   {
+    "set": "usg",
+    "num": "300",
+    "foil": false,
+    "price": 1.99
+   }
+  ],
+  "purchase_price": 1.99,
+  "image": "assets/cards/2026-12-13/19 - Lotus Blossom (usg 300).jpg"
+ },
+ {
+  "name": "Stone Calendar",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Spells you cast cost {1} less to cast.",
+  "prices": {
+   "usd": null,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Spells you cast cost {1} less. **Caution: you paid $10.99; Scryfall lists no USD price (tix $0.04). Do not treat as a $10 card.**",
+  "units": [
+   {
+    "set": "drk",
+    "num": "111",
+    "foil": false,
+    "price": 10.99
+   }
+  ],
+  "purchase_price": 10.99,
+  "image": "assets/cards/2026-12-13/25 - Stone Calendar (drk 111).jpg"
+ },
+ {
+  "name": "Perilous Vault",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "{5}, {T}, Exile this artifact: Exile all nonland permanents.",
+  "prices": {
+   "usd": 0.35,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "{5} tap exile → exile all nonland permanents",
+  "units": [
+   {
+    "set": "brr",
+    "num": "38",
+    "foil": false,
+    "price": 1.29
+   }
+  ],
+  "purchase_price": 1.29,
+  "image": "assets/cards/2026-12-13/33 - Perilous Vault (brr 38).jpg"
+ },
+ {
+  "name": "Aether Vial",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 1.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "At the beginning of your upkeep, you may put a charge counter on this artifact.\n{T}: You may put a creature card with mana value equal to the number of charge counters on this artifact from your hand onto the battlefield.",
+  "prices": {
+   "usd": 3.15,
+   "usd_foil": 3.54
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Charge counters on upkeep; tap → put creature with MV = counters into play",
+  "units": [
+   {
+    "set": "mb2",
+    "num": "216",
+    "foil": false,
+    "price": 2.99
+   }
+  ],
+  "purchase_price": 2.99,
+  "image": "assets/cards/2026-12-13/37 - Aether Vial (mb2 216).jpg"
+ },
+ {
+  "name": "Skyclave Relic",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Kicker {3}\nIndestructible\nWhen this artifact enters, if it was kicked, create two tapped tokens that are copies of this artifact.\n{T}: Add one mana of any color.",
+  "prices": {
+   "usd": 1.3,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Kicker {3}; kicked → two tapped copies; tap → add one mana of any colour",
+  "units": [
+   {
+    "set": "znr",
+    "num": "252",
+    "foil": false,
+    "price": 1.99
+   }
+  ],
+  "purchase_price": 1.99,
+  "image": "assets/cards/2026-12-13/40 - Skyclave Relic (znr 252).jpg"
+ },
+ {
+  "name": "Cryptic Gateway",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 5.0,
+  "type_line": "Artifact",
+  "colors": [],
+  "color_identity": [],
+  "oracle_text": "Tap two untapped creatures you control: You may put a creature card from your hand that shares a creature type with each creature tapped this way onto the battlefield.",
+  "prices": {
+   "usd": 1.66,
+   "usd_foil": 1.45
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Tap two untapped creatures → put creature card from hand sharing a type with each into play",
+  "units": [
+   {
+    "set": "dmr",
+    "num": "218",
+    "foil": false,
+    "price": 1.29
+   }
+  ],
+  "purchase_price": 1.29,
+  "image": "assets/cards/2026-12-13/41 - Cryptic Gateway (dmr 218).jpg"
+ },
+ {
+  "name": "Phyrexian Metamorph",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Artifact Creature — Phyrexian Shapeshifter",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nYou may have this creature enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.",
+  "prices": {
+   "usd": 3.11,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Enter as copy of any artifact/creature (still a Phyrexian Shapeshifter)",
+  "units": [
+   {
+    "set": "nph",
+    "num": "42",
+    "foil": false,
+    "price": 5.99
+   }
+  ],
+  "purchase_price": 5.99,
+  "image": "assets/cards/2026-12-13/38 - Phyrexian Metamorph (nph 42).jpg"
+ },
+ {
+  "name": "Secret Plans",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "oracle_text": "Face-down creatures you control get +0/+1.\nWhenever a permanent you control is turned face up, draw a card.",
+  "prices": {
+   "usd": 0.31,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Face-down creatures +0/+1; face-up a permanent → draw a card",
+  "units": [
+   {
+    "set": "tsr",
+    "num": "385",
+    "foil": false,
+    "price": 0.35
+   }
+  ],
+  "purchase_price": 0.35,
+  "image": "assets/cards/2026-12-13/04 - Secret Plans (tsr 385).jpg"
+ },
+ {
+  "name": "Regenerations Restored",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 2.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "U",
+   "W"
+  ],
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "oracle_text": "Vanishing 12 (This enchantment enters with twelve time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhenever one or more time counters are removed from this enchantment, scry 1 and you gain 1 life. Then if this enchantment has no time counters on it, exile it. When you do, take an extra turn after this one.",
+  "prices": {
+   "usd": 0.33,
+   "usd_foil": 0.36
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Vanishing 12; each counter → exile opponent's artifact or enchantment",
+  "units": [
+   {
+    "set": "who",
+    "num": "151",
+    "foil": false,
+    "price": 0.49
+   }
+  ],
+  "purchase_price": 0.49,
+  "image": "assets/cards/2026-12-13/14 - Regenerations Restored (who 151).jpg"
+ },
+ {
+  "name": "Inventive Iteration // Living Breakthrough",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Enchantment — Saga // Enchantment Creature — Moonfolk",
+  "colors": [],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "",
+  "prices": {
+   "usd": 0.3,
+   "usd_foil": 0.3
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Saga → 3/3 Moonfolk flier (image is front-face)",
+  "units": [
+   {
+    "set": "neo",
+    "num": "355",
+    "foil": false,
+    "price": 0.49
+   }
+  ],
+  "purchase_price": 0.49,
+  "image": "assets/cards/2026-12-13/42 - Inventive Iteration - Living Breakthrough (neo 355).jpg"
+ },
+ {
+  "name": "Fleetfoot Dancer",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Creature — Elf Druid",
+  "colors": [
+   "G",
+   "R",
+   "W"
+  ],
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "oracle_text": "Trample, lifelink, haste",
+  "prices": {
+   "usd": 0.17,
+   "usd_foil": 0.35
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Trample, lifelink, haste (4/4)",
+  "units": [
+   {
+    "set": "snc",
+    "num": "188",
+    "foil": false,
+    "price": 0.49
+   }
+  ],
+  "purchase_price": 0.49,
+  "image": "assets/cards/2026-12-13/06 - Fleetfoot Dancer (snc 188).jpg"
+ },
+ {
+  "name": "Boil",
+  "haul": "2026-12-13",
+  "qty": 2,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Instant",
+  "colors": [
+   "R"
+  ],
+  "color_identity": [
+   "R"
+  ],
+  "oracle_text": "Destroy all Islands.",
+  "prices": {
+   "usd": 1.25,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Destroy all Islands (the only red hate in the haul)",
+  "units": [
+   {
+    "set": "tmp",
+    "num": "165",
+    "foil": false,
+    "price": 1.49
+   },
+   {
+    "set": "wc00",
+    "num": "jk169sb",
+    "foil": false,
+    "price": 0.35
+   }
+  ],
+  "purchase_price": 1.8399999999999999,
+  "image": "assets/cards/2026-12-13/21 - Boil (wc00 jk169sb).jpg"
+ },
+ {
+  "name": "Exile",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Instant",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Exile target nonwhite attacking creature. You gain life equal to its toughness.",
+  "prices": {
+   "usd": null,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Exile target nonwhite attacking creature; gain life = its toughness",
+  "units": [
+   {
+    "set": "all",
+    "num": "3",
+    "foil": false,
+    "price": 2.79
+   }
+  ],
+  "purchase_price": 2.79,
+  "image": "assets/cards/2026-12-13/17 - Exile (all 3).jpg"
+ },
+ {
+  "name": "Starfield Vocalist",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": true,
+  "cmc": 4.0,
+  "type_line": "Creature — Human Bard",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "If a permanent entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.\nWarp {1}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "prices": {
+   "usd": 2.3,
+   "usd_foil": 2.89
+  },
+  "theme": "Blue answers & taxes",
+  "role": "Trigger doubler on ETB-triggered abilities, warp cost {1}{U}.",
+  "units": [
+   {
+    "set": "peoe",
+    "num": "78s",
+    "foil": true,
+    "price": 6.49
+   }
+  ],
+  "purchase_price": 6.49,
+  "image": "assets/cards/2026-12-13/34 - Starfield Vocalist (peoe 78s).jpg"
+ },
+ {
+  "name": "Inevitable Betrayal",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": true,
+  "cmc": 0.0,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Suspend 3—{1}{U}{U} (Rather than cast this card from your hand, pay {1}{U}{U} and exile it with three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)\nSearch target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.",
+  "prices": {
+   "usd": 0.77,
+   "usd_foil": 1.67
+  },
+  "theme": "Blue answers & taxes",
+  "role": "Suspend 3, steal a creature — suspend means it is not cast, so it dodges Counterbalance.",
+  "units": [
+   {
+    "set": "mh2",
+    "num": "390",
+    "foil": true,
+    "price": 1.49
+   }
+  ],
+  "purchase_price": 1.49,
+  "image": "assets/cards/2026-12-13/45 - Inevitable Betrayal (mh2 390).jpg"
+ },
+ {
+  "name": "Thought Scour",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 1.0,
+  "type_line": "Instant",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Target player mills two cards.\nDraw a card.",
+  "prices": {
+   "usd": 0.39,
+   "usd_foil": 0.85
+  },
+  "theme": "Blue answers & taxes",
+  "role": "Mill 2 + draw.",
+  "units": [
+   {
+    "set": "2x2",
+    "num": "351",
+    "foil": false,
+    "price": 1.29
+   }
+  ],
+  "purchase_price": 1.29,
+  "image": "assets/cards/2026-12-13/29 - Thought Scour (2x2 351).jpg"
+ },
+ {
+  "name": "Shadow Kin",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 4.0,
+  "type_line": "Creature — Shapeshifter",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "Flash\nAt the beginning of your upkeep, each player mills three cards. You may exile a creature card from among the cards milled this way. If you do, this creature becomes a copy of that card, except it has this ability.",
+  "prices": {
+   "usd": 0.58,
+   "usd_foil": null
+  },
+  "theme": "Blue answers & taxes",
+  "role": "Flash; upkeep each player mills 3, exile a creature from your grave to grow.",
+  "units": [
+   {
+    "set": "mic",
+    "num": "16",
+    "foil": false,
+    "price": 1.99
+   }
+  ],
+  "purchase_price": 1.99,
+  "image": "assets/cards/2026-12-13/32 - Shadow Kin (mic 16).jpg"
+ },
+ {
+  "name": "Fade Away",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Sorcery",
+  "colors": [
+   "U"
+  ],
+  "color_identity": [
+   "U"
+  ],
+  "oracle_text": "For each creature, its controller sacrifices a permanent of their choice unless they pay {1}.",
+  "prices": {
+   "usd": 0.55,
+   "usd_foil": null
+  },
+  "theme": "Blue answers & taxes",
+  "role": "Each creature's controller sacrifices a permanent or pays {1}.",
+  "units": [
+   {
+    "set": "exo",
+    "num": "34",
+    "foil": false,
+    "price": 0.99
+   }
+  ],
+  "purchase_price": 0.99,
+  "image": "assets/cards/2026-12-13/31 - Fade Away (exo 34).jpg"
+ },
+ {
+  "name": "Inner Sanctum",
+  "haul": "2026-12-13",
+  "qty": 1,
+  "foil": false,
+  "cmc": 3.0,
+  "type_line": "Enchantment",
+  "colors": [
+   "W"
+  ],
+  "color_identity": [
+   "W"
+  ],
+  "oracle_text": "Cumulative upkeep—Pay 2 life. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nPrevent all damage that would be dealt to creatures you control.",
+  "prices": {
+   "usd": 1.1,
+   "usd_foil": null
+  },
+  "theme": "Colourless & multicolour satellites",
+  "role": "Cumulative upkeep — pay 2 life or lose it.",
+  "units": [
+   {
+    "set": "wth",
+    "num": "18",
+    "foil": false,
+    "price": 0.69
+   }
+  ],
+  "purchase_price": 0.69,
+  "image": "assets/cards/2026-12-13/23 - Inner Sanctum (wth 18).jpg"
+ }
+]
