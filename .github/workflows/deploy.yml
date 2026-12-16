@@ -30,10 +30,10 @@ jobs:
           node-version: 20
           cache: npm
 
+      # Pages (build_type: workflow) is enabled once per repo:
+      #   gh api --method POST repos/<owner>/<repo>/pages -f build_type=workflow
       - name: Set up Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Determine base path
         id: base
