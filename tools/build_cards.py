@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Build data/cards.json + deck/commander images from parsed reports.
+"""Build data/cards.json + commander portraits in data/decks.json.
 
 Usage: python3 tools/build_cards.py
 
 Pipeline: report JSON -> card inventory (tables + bold bullets + EXTRA prose
-cards) -> scry exact lookups (cached in tools/.cache/scry) -> images:
-  - 2026-12-13: copied from the Desktop haul folder via its _manifest.json
-  - 2026-11-27 + commanders: downloaded with `scry image` (skipped if the
-    file already exists, so the script is resumable).
+cards) -> Scryfall API lookups (cached in tools/.cache/scry) -> images are
+Scryfall CDN URLs stored in the JSON (`image`, commander `portrait`); no
+image files are downloaded or committed.
 
 Re-run after tools/parse_reports.py picks up a new report. Purchase prices:
 Dec rows come from the ManaBox CSV; Nov rows are only what the report states
@@ -18,18 +17,18 @@ from __future__ import annotations
 import csv
 import json
 import re
-import shutil
-import subprocess
 import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORTS = ROOT / "data" / "reports"
 CACHE = ROOT / "tools" / ".cache" / "scry"
-CARDS_IMG = ROOT / "public" / "assets" / "cards"
-CMDR_IMG = ROOT / "public" / "assets" / "commanders"
+UA = {"User-Agent": "acquisitions-board/0.1", "Accept": "application/json"}
 
-DESKTOP_DEC = Path.home() / "Desktop" / "MTG Community Day Haul — Card Images - 13 Dec"
 DEC_CSV = Path.home() / "Downloads" / "manabox-scan-2026-12-13.csv"
 
 # Cards that only appear in prose, not in a table or bold bullet:
@@ -70,35 +69,46 @@ COMMANDERS = {
 
 
 def scry_lookup(name: str) -> dict | None:
-    """Exact-name scry lookup, cached. Returns None if unresolvable."""
+    """Exact-name Scryfall API lookup (fuzzy fallback), cached. None if unresolvable."""
     CACHE.mkdir(parents=True, exist_ok=True)
     key = re.sub(r"[^\w-]", "_", name)
     cached = CACHE / f"{key}.json"
     if cached.exists():
         return json.loads(cached.read_text())
-    out = subprocess.run(
-        ["scry", "name", name, "--exact", "--json"],
-        capture_output=True, text=True, timeout=60,
-    )
-    try:
-        data = json.loads(out.stdout)
-    except json.JSONDecodeError:
-        return None
-    data = data if isinstance(data, list) else [data]
-    if not data:
-        # exact miss: try fuzzy (DFCs, odd punctuation)
-        out = subprocess.run(
-            ["scry", "fuzzy", name, "--json"],
-            capture_output=True, text=True, timeout=60,
-        )
+    for mode in ("exact", "fuzzy"):
+        url = f"https://api.scryfall.com/cards/named?{mode}=" + urllib.parse.quote(name)
         try:
-            data = json.loads(out.stdout)
-        except json.JSONDecodeError:
-            return None
-        data = data if isinstance(data, list) else [data]
-        if not data:
-            return None
-    record = data[0]
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                record = json.loads(r.read())
+        except urllib.error.HTTPError:
+            continue
+        time.sleep(0.12)  # Scryfall etiquette: <=10 req/s
+        cached.write_text(json.dumps(record, indent=1), encoding="utf-8")
+        return record
+    return None
+
+
+def face_image(rec: dict, size: str) -> str | None:
+    """CDN url for a size ('normal'/'art_crop'), first face for DFCs, query stripped."""
+    uris = rec.get("image_uris") or ((rec.get("card_faces") or [{}])[0].get("image_uris") or {})
+    url = uris.get(size)
+    return url.split("?")[0] if url else None
+
+
+def scry_by_setnum(set_code: str, num: str) -> dict | None:
+    """Scryfall record for one printing, cached. None on lookup miss."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    key = re.sub(r"[^\w-]", "_", f"setnum_{set_code}_{num}")
+    cached = CACHE / f"{key}.json"
+    if cached.exists():
+        return json.loads(cached.read_text())
+    url = f"https://api.scryfall.com/cards/{set_code}/" + urllib.parse.quote(str(num))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            record = json.loads(r.read())
+    except urllib.error.HTTPError:
+        return None
+    time.sleep(0.12)  # Scryfall etiquette: <=10 req/s
     cached.write_text(json.dumps(record, indent=1), encoding="utf-8")
     return record
 
@@ -148,39 +158,6 @@ def extract_inventory(report: dict) -> list[dict]:
     return items
 
 
-def fetch_image(name: str, out_dir: Path, prefix: str = "") -> str | None:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    safe = name.replace("/", " - ")
-    existing = list(out_dir.glob(f"{prefix}{safe}.*"))
-    if existing:
-        return existing[0].name
-    out = subprocess.run(
-        ["scry", "image", name, "--size", "normal", "--out", str(out_dir)],
-        capture_output=True, text=True, timeout=120,
-    )
-    try:
-        info = json.loads(out.stdout)
-    except json.JSONDecodeError:
-        print(f"  !! image failed for {name}: {out.stdout[:120]} {out.stderr[:120]}")
-        return None
-    if not info.get("saved"):
-        print(f"  !! image failed for {name}: {info.get('error')}")
-        return None
-    saved = Path(info["saved"])
-    target = out_dir / f"{prefix}{safe}{saved.suffix}"
-    saved.rename(target)
-    return target.name
-
-
-def dec_manifest() -> dict[str, str]:
-    """name -> manifest filename for the 13 Dec Desktop folder."""
-    manifest = DESKTOP_DEC / "_manifest.json"
-    if not manifest.exists():
-        return {}
-    rows = json.loads(manifest.read_text())
-    return {r["name"]: r["file"] for r in rows}
-
-
 def dec_prices() -> dict[str, list[dict]]:
     """name -> [{set, num, price, foil}] from the 13 Dec ManaBox CSV."""
     prices: dict[str, list[dict]] = {}
@@ -196,7 +173,6 @@ def dec_prices() -> dict[str, list[dict]]:
 
 def main() -> None:
     index = json.loads((REPORTS / "index.json").read_text())
-    manifest = dec_manifest()
     dprices = dec_prices()
 
     all_cards: list[dict] = []
@@ -205,7 +181,6 @@ def main() -> None:
         report = json.loads((REPORTS / f"{rid}.json").read_text())
         inv = extract_inventory(report)
         print(f"{rid}: {len(inv)} unique cards")
-        out_dir = CARDS_IMG / rid
 
         for i, item in enumerate(inv, 1):
             name = item["name"]
@@ -245,25 +220,32 @@ def main() -> None:
                 price = KNOWN_PRICES.get(rid, {}).get(name)
                 card["purchase_price"] = price
 
-            # image: Desktop manifest for Dec, scry download otherwise
-            if rid == "2026-12-13" and name in manifest:
-                src = DESKTOP_DEC / manifest[name]
-                dst = out_dir / manifest[name]
-                out_dir.mkdir(parents=True, exist_ok=True)
-                if not dst.exists() and src.exists():
-                    shutil.copy(src, dst)
-                card["image"] = f"assets/cards/{rid}/{manifest[name]}"
-            else:
-                fname = fetch_image(name, out_dir, prefix=f"{i:02d} - ")
-                card["image"] = f"assets/cards/{rid}/{fname}" if fname else None
+            # image: purchased printing for Dec (first ManaBox unit's set/num),
+            # exact-name default printing otherwise / on lookup miss.
+            # shortcut: one printing per card shown; a haul holding the same
+            # card in two printings would need per-unit images.
+            image_rec = rec
+            units = dprices.get(name) or []
+            if rid == "2026-12-13" and units and units[0].get("set"):
+                bought = scry_by_setnum(units[0]["set"], units[0]["num"])
+                if bought:
+                    image_rec = bought
+            card["image"] = face_image(image_rec, "normal")
 
             all_cards.append(card)
             print(f"  {i:02d} {name}")
 
-    # commanders
+    # commanders: art-crop CDN url into decks.json `portrait` (deck frames
+    # show the illustration window only, so they read as portraits)
+    decks_path = ROOT / "data" / "decks.json"
+    decks = json.loads(decks_path.read_text())
+    by_key = {d["key"]: d for d in decks}
     for key, name in COMMANDERS.items():
-        fname = fetch_image(name, CMDR_IMG)
-        print(f"commander {key}: {fname}")
+        rec = scry_lookup(name)
+        if rec and key in by_key:
+            by_key[key]["portrait"] = face_image(rec, "art_crop")
+            print(f"commander {key}: portrait url")
+    decks_path.write_text(json.dumps(decks, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     (ROOT / "data" / "cards.json").write_text(
         json.dumps(all_cards, indent=1, ensure_ascii=False), encoding="utf-8")

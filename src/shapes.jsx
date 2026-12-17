@@ -104,8 +104,8 @@ function CardBack({ shape }) {
       <div className="d-name">{p.name}</div>
       <div className="d-meta">
         {p.cmc != null && <span>cmc {p.cmc}</span>}
-        {p.price ? <span>${p.price}</span> : null}
-        {p.purchase ? <span>paid ${p.purchase}</span> : null}
+        {p.price ? <span>${p.price.toFixed(2)}</span> : null}
+        {p.purchase ? <span>paid ${p.purchase.toFixed(2)}</span> : null}
       </div>
       <div className="d-role">{p.role}</div>
       {v && <div className={`d-verdict ${v.cls}`}>{p.verdictNote}</div>}

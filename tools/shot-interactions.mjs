@@ -9,13 +9,18 @@ page.on('pageerror', (e) => console.log('[pageerror]', e.message))
 await page.goto(base, { waitUntil: 'networkidle' })
 await page.waitForTimeout(6000)
 
+// dismiss the onboarding legend (fresh profiles) so its buttons don't
+// shadow the HUD controls in role-based locators
+const intro = page.locator('.intro-card .intro-close')
+if (await intro.isVisible().catch(() => false)) await intro.click()
+
 await page.screenshot({ path: '/tmp/board-i-1-nov.png' })
 
 await page.getByRole('button', { name: '13 Dec' }).click()
 await page.waitForTimeout(2500)
 await page.screenshot({ path: '/tmp/board-i-2-dec.png' })
 
-const spot = page.locator('.spotlights button').first()
+const spot = page.locator('.board-spotlight button').first()
 console.log('spotlight:', await spot.textContent())
 await spot.click()
 await page.waitForTimeout(1200)

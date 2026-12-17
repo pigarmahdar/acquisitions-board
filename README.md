@@ -57,6 +57,28 @@ Manual redeploy: `gh workflow run "Deploy to GitHub Pages" --ref main`.
 - **Spotlight** (bottom bar): dims everything outside one theme cluster.
 - **Slot-first queue**: the report's §6 list; click an item to fly to that card.
 - **☾ noir / ☀ daylight** toggle, top right.
+- **Search** (bottom bar): fly to any card (opens its dossier) or deck, across
+  both cases — no case-switching needed.
+- **Case notes** button: flies to the §5 notes column right of the ring
+  (excluded from fit view so the board itself stays large).
+- **Reset board**: restores the original layout, clearing your drags (asks to
+  confirm). **?** reopens the "How to read this board" legend.
+
+### Deep links
+
+The URL always reflects what you're looking at, so links can be shared from
+the website, notes, or socials. **Copy link** (top right) copies a link to the
+current case/theme plus the selected or last-focused card/deck.
+
+| Param | Values | Notes |
+|---|---|---|
+| `haul` | `2026-11-27` · `2026-12-13` | omitted for the default case |
+| `theme` | e.g. `Lock pieces` | spotlight dimming; case-insensitive |
+| `card` | card name or slug, e.g. `Boil`, `boil` | flies there and opens the dossier; implies its haul |
+| `deck` | deck key, deck-name slug, or commander slug, e.g. `eluge`, `island-pass` | flies to the deck frame |
+
+Examples: `?haul=2026-12-13&card=Boil` opens Boil's dossier on the Dec board;
+`?theme=Lock+pieces` shows only the lock pieces at full opacity.
 
 ## Adding a new acquisition report
 
@@ -65,17 +87,18 @@ Manual redeploy: `gh workflow run "Deploy to GitHub Pages" --ref main`.
    tables and bullets).
 2. `python3 tools/parse_reports.py` — parses the vault reports into
    `data/reports/*.json`.
-3. `python3 tools/build_cards.py` — resolves every card via `scry`, fetches
-   images (`scry image`), copies any ManaBox-csv prices, writes
-   `data/cards.json`.
+3. `python3 tools/build_cards.py` — resolves every card via the Scryfall API
+   (cached in `tools/.cache/scry`), copies any ManaBox-csv prices, and writes
+   `data/cards.json` plus commander `portrait` urls in `data/decks.json`.
+   Images are Scryfall CDN urls — nothing is downloaded or committed.
 4. New report IDs get picked up from `data/reports/index.json`; add its title
    to `src/data.js` (`hauls`, `haulTitle`) and — if the report has a §4
    "cleanest mapping" list — the board pre-slots it automatically.
 
 New commander or deck: add it to `data/decks.json` and the `COMMANDERS` map in
-`tools/build_cards.py` + `tools/fetch_commander_art.py`, then run both. The
-deck frames use Scryfall **art crops** (`<commander>-art.jpg`), so they read as
-portraits at any frame size.
+`tools/build_cards.py`, then run both scripts. The deck frames use Scryfall
+**art crops** (the `portrait` url in `decks.json`), so they read as portraits
+at any frame size.
 
 If a report mentions cards only in prose (not tables or bold bullets), add
 them to `EXTRA` in `tools/build_cards.py`.
@@ -85,10 +108,11 @@ them to `EXTRA` in `tools/build_cards.py`.
 - `data/cards.json` — per card: scryfall metadata (cmc, colour identity,
   oracle text, prices), purchase price (Dec from the ManaBox CSV; Nov mostly
   null — that CSV no longer exists, only the prices stated in the report),
-  theme cluster, report role text, image path.
-- `data/decks.json` — the 12 commanders, colours, archetypes, report aliases.
+  theme cluster, report role text, and `image` (Scryfall CDN url — the
+  purchased printing for Dec, default printing otherwise).
+- `data/decks.json` — the 12 commanders, colours, archetypes, report aliases,
+  and `portrait` (Scryfall art-crop CDN url).
 - `data/reports/*.json` — full structured parse of each report.
-- `public/assets/cards/<date>/`, `public/assets/commanders/` — images.
 
 ## Verdict rules
 
@@ -124,6 +148,8 @@ required by its terms.
   day mode; saves `/tmp/board-i-*.png`.
 - `node tools/shot-drag.mjs` — verifies the verdict engine (illegal bounce,
   warn, ok, dossier peek).
+- `node tools/shot-deeplinks.mjs` — verifies deep links, search fly-to,
+  copy-link contents, board reset, and the intro legend.
 
 If the board ever looks stale after pulling data changes, clear the site's
 localStorage (the canvas persists positions and replays only *missing* shapes).

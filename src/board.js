@@ -7,7 +7,7 @@ const DECK_H = 300
 const CARD_W = 150
 const CARD_H = 210
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 const cardsByHaul = (haul) => cards.filter((c) => c.haul === haul)
 
 // ------------------------------------------------------------------ fit maps
@@ -155,18 +155,26 @@ export function setupBoard(editor) {
       const pos = {}
 
       for (const d of layout) {
-        ensure(editor, {
-          id: createShapeId(`deck-${slug(haul)}-${d.key}`),
+        const deckId = createShapeId(`deck-${slug(haul)}-${d.key}`)
+        const created = ensure(editor, {
+          id: deckId,
           type: 'deck',
           parentId: pageId,
           x: d.x, y: d.y,
           props: {
             w: DECK_W, h: DECK_H,
             key: d.key, deckName: d.deck, commander: d.commander,
-            portrait: `assets/commanders/${d.commander}-art.jpg`,
+            portrait: d.portrait,
             colors: d.colors,
           },
         })
+        // persisted boards keep pre-CDN props: refresh the image url in place
+        if (!created) {
+          const s = editor.getShape(deckId)
+          if (s && s.props.portrait !== d.portrait) {
+            editor.updateShape({ id: deckId, type: 'deck', props: { portrait: d.portrait } })
+          }
+        }
       }
 
       for (const c of cardLayout(haul)) {
@@ -182,8 +190,9 @@ export function setupBoard(editor) {
             note = `${deck.deck} — report's stated home for ${c.name}`
           }
         }
-        ensure(editor, {
-          id: createShapeId(`card-${slug(haul)}-${slug(c.name)}`),
+        const cardId = createShapeId(`card-${slug(haul)}-${slug(c.name)}`)
+        const created = ensure(editor, {
+          id: cardId,
           type: 'card',
           parentId: pageId,
           x: c.x, y: c.y, rotation: c.rotation,
@@ -203,6 +212,13 @@ export function setupBoard(editor) {
             flipped: false,
           },
         })
+        // persisted boards keep pre-CDN props: refresh the image url in place
+        if (!created) {
+          const s = editor.getShape(cardId)
+          if (s && s.props.image !== card.image) {
+            editor.updateShape({ id: cardId, type: 'card', props: { image: card.image } })
+          }
+        }
       }
 
       // pre-slotted red strings for cards with a stated home
@@ -301,12 +317,17 @@ export function setupBoard(editor) {
   return pages
 }
 
-// ------------------------------------------------- board protection (part 1)
+// ----------------------------------------------------------- board protection (part 1)
 // Safety lock: board furniture can be moved but never deleted.
 // Cards + decks are blocked outright; arrows/notes are blocked when they
 // carry our meta tag. User doodles (no meta tag) can still be deleted.
+// `resetPermit` is the one deliberate exception: resetBoard() flips it so
+// the board can tear itself down and rebuild its initial layout.
+let resetPermit = false
+
 export function attachBoardProtection(editor) {
   const disposeDelete = editor.sideEffects.registerBeforeDeleteHandler('shape', (shape) => {
+    if (resetPermit) return true
     if (shape.type === 'card' || shape.type === 'deck') return false
     if (shape.meta?.part === 'string' || shape.meta?.part === 'note') return false
   })
@@ -329,7 +350,10 @@ export function attachBoardProtection(editor) {
 }
 
 // ----------------------------------------------------------- verdict listener
+let disposeVerdict = null
+
 export function attachVerdictListener(editor) {
+  disposeVerdict?.() // never stack two listeners (hot reload / board reset)
   const lastGood = new Map() // shape id -> {x, y}
   const bounced = new Set() // shape ids whose next change is our own bounce
   for (const s of editor.getCurrentPageShapes()) {
@@ -346,7 +370,7 @@ export function attachVerdictListener(editor) {
   }
 
   // live feedback while moving: badge only, never fight the drag
-  editor.store.listen(({ changes }) => {
+  const unlisten = editor.store.listen(({ changes }) => {
     for (const [id, diff] of Object.entries(changes.updated ?? {})) {
       const [prev, next] = diff
       if (next?.typeName !== 'shape' || next.type !== 'card') continue
@@ -377,7 +401,7 @@ export function attachVerdictListener(editor) {
   })
 
   // on release: illegal drops bounce back to the last legal spot
-  editor.on('event', (info) => {
+  const onPointerUp = (info) => {
     if (info.name !== 'pointer_up') return
     for (const s of editor.getCurrentPageShapes()) {
       if (s.type !== 'card' || s.props.verdict !== 'bad') continue
@@ -386,5 +410,34 @@ export function attachVerdictListener(editor) {
       bounced.add(s.id)
       editor.updateShape({ id: s.id, type: 'card', x: back.x, y: back.y })
     }
-  })
+  }
+  editor.on('event', onPointerUp)
+
+  disposeVerdict = () => {
+    try { unlisten?.() } catch { /* already gone */ }
+    try { editor.off('event', onPointerUp) } catch { /* already gone */ }
+    disposeVerdict = null
+  }
+  return disposeVerdict
+}
+
+// ---------------------------------------------------------------- board reset
+// Visitor escape hatch: wipe every shape on every case page and rebuild the
+// initial layout via setupBoard (its `ensure` calls recreate what's missing).
+// The verdict listener is re-attached afterwards so its lastGood map matches
+// the fresh positions instead of the pre-reset ones.
+export function resetBoard(editor) {
+  resetPermit = true
+  try {
+    for (const page of [...editor.getPages()]) {
+      editor.setCurrentPage(page.id)
+      const ids = editor.getCurrentPageShapes().map((s) => s.id)
+      if (ids.length) editor.deleteShapes(ids)
+    }
+  } finally {
+    resetPermit = false
+  }
+  disposeVerdict?.()
+  setupBoard(editor)
+  attachVerdictListener(editor)
 }

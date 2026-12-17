@@ -1,98 +1,188 @@
 [
-  {
-    "key": "eluge",
-    "deck": "Island, Pass",
-    "commander": "Eluge, the Shoreless Sea",
-    "colors": ["U"],
-    "archetype": "Mono-blue control — steal & counterspell practice",
-    "report_alias": ["Eluge", "Island, Pass"]
-  },
-  {
-    "key": "ivy",
-    "deck": "The Copycat Garden",
-    "commander": "Ivy, Gleeful Spellthief",
-    "colors": ["G", "U"],
-    "archetype": "Copy / mimicry garden",
-    "report_alias": ["Ivy", "Copycat Garden"]
-  },
-  {
-    "key": "gor",
-    "deck": "Evolutionary Biology",
-    "commander": "Gor Muldrak, Amphinologist",
-    "colors": ["G", "U"],
-    "archetype": "Creature-type control — text-change & steal",
-    "report_alias": ["Gor Muldrak", "Gor"]
-  },
-  {
-    "key": "sokrates",
-    "deck": "Card Draw Capitalism",
-    "commander": "Sokrates, Athenian Teacher",
-    "colors": ["W", "U"],
-    "archetype": "Card draw punisher / group hug tax",
-    "report_alias": ["Sokrates"]
-  },
-  {
-    "key": "mothman",
-    "deck": "Irradiated Mill",
-    "commander": "The Wise Mothman",
-    "colors": ["B", "G", "U"],
-    "archetype": "Mill / +1/+1 counters / group draw",
-    "report_alias": ["Wise Mothman", "Mothman"]
-  },
-  {
-    "key": "jared",
-    "deck": "Kamikaze Highway",
-    "commander": "Jared Carthalion, True Heir",
-    "colors": ["R", "G", "W"],
-    "archetype": "Monarch damage sink / goad combat chaos",
-    "report_alias": ["Jared", "Kamikaze Highway"]
-  },
-  {
-    "key": "zedruu",
-    "deck": "Zedruu Political Enchantment Brew",
-    "commander": "Zedruu the Greathearted",
-    "colors": ["W", "U", "R"],
-    "archetype": "Political gift-giving / donation economy",
-    "report_alias": ["Zedruu"]
-  },
-  {
-    "key": "morophon",
-    "deck": "Change the Changelings",
-    "commander": "Morophon, the Boundless",
-    "colors": ["W", "U", "B", "R", "G"],
-    "archetype": "Changeling tribal — chaos & identity manipulation",
-    "report_alias": ["Morophon"]
-  },
-  {
-    "key": "tam",
-    "deck": "Colour Myopia",
-    "commander": "Tam, Mindful First-Year",
-    "colors": ["G", "U"],
-    "archetype": "Colour manipulation / enchantment tax shell",
-    "report_alias": ["Tam"]
-  },
-  {
-    "key": "bumbleflower",
-    "deck": "It's Giving",
-    "commander": "Ms. Bumbleflower",
-    "colors": ["W", "U", "G"],
-    "archetype": "Political group hug / +1/+1 counter mass victory",
-    "report_alias": ["Bumbleflower", "Ms. Bumbleflower"]
-  },
-  {
-    "key": "kynaios",
-    "deck": "The Garden Tax",
-    "commander": "Kynaios and Tiro of Meletis",
-    "colors": ["W", "U", "R", "G"],
-    "archetype": "Strategic group hug / land-acceleration tax garden",
-    "report_alias": ["Kynaios & Tiro", "Kynaios and Tiro"]
-  },
-  {
-    "key": "f4",
-    "deck": "Fantastic Four",
-    "commander": "Invisible Woman",
-    "colors": ["W", "U", "R", "G"],
-    "archetype": "Strategic group hug / lifegain ecology",
-    "report_alias": ["Fantastic Four", "FF4"]
-  }
+ {
+  "key": "eluge",
+  "deck": "Island, Pass",
+  "commander": "Eluge, the Shoreless Sea",
+  "colors": [
+   "U"
+  ],
+  "archetype": "Mono-blue control — steal & counterspell practice",
+  "report_alias": [
+   "Eluge",
+   "Island, Pass"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/1/f/1f2bf6ba-cd1a-4382-9572-6dfbcf6ed0c6.jpg"
+ },
+ {
+  "key": "ivy",
+  "deck": "The Copycat Garden",
+  "commander": "Ivy, Gleeful Spellthief",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "archetype": "Copy / mimicry garden",
+  "report_alias": [
+   "Ivy",
+   "Copycat Garden"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/d/9/d94c15b7-6c8f-45a6-8734-975e3e3b790c.jpg"
+ },
+ {
+  "key": "gor",
+  "deck": "Evolutionary Biology",
+  "commander": "Gor Muldrak, Amphinologist",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "archetype": "Creature-type control — text-change & steal",
+  "report_alias": [
+   "Gor Muldrak",
+   "Gor"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/4/0/40b006f9-a287-4e64-915f-ca71712b8d27.jpg"
+ },
+ {
+  "key": "sokrates",
+  "deck": "Card Draw Capitalism",
+  "commander": "Sokrates, Athenian Teacher",
+  "colors": [
+   "W",
+   "U"
+  ],
+  "archetype": "Card draw punisher / group hug tax",
+  "report_alias": [
+   "Sokrates"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/f/9/f9266244-e8bc-47f8-a440-55d208b961df.jpg"
+ },
+ {
+  "key": "mothman",
+  "deck": "Irradiated Mill",
+  "commander": "The Wise Mothman",
+  "colors": [
+   "B",
+   "G",
+   "U"
+  ],
+  "archetype": "Mill / +1/+1 counters / group draw",
+  "report_alias": [
+   "Wise Mothman",
+   "Mothman"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/c/f/cfb80c75-4b1b-4f25-923a-933855e7345c.jpg"
+ },
+ {
+  "key": "jared",
+  "deck": "Kamikaze Highway",
+  "commander": "Jared Carthalion, True Heir",
+  "colors": [
+   "R",
+   "G",
+   "W"
+  ],
+  "archetype": "Monarch damage sink / goad combat chaos",
+  "report_alias": [
+   "Jared",
+   "Kamikaze Highway"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/8/1/81bd293b-07b9-4d7c-826a-948d5b01ab5e.jpg"
+ },
+ {
+  "key": "zedruu",
+  "deck": "Zedruu Political Enchantment Brew",
+  "commander": "Zedruu the Greathearted",
+  "colors": [
+   "W",
+   "U",
+   "R"
+  ],
+  "archetype": "Political gift-giving / donation economy",
+  "report_alias": [
+   "Zedruu"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/e/9/e9ea2a6b-5aaf-4178-b945-f409fe83c41a.jpg"
+ },
+ {
+  "key": "morophon",
+  "deck": "Change the Changelings",
+  "commander": "Morophon, the Boundless",
+  "colors": [
+   "W",
+   "U",
+   "B",
+   "R",
+   "G"
+  ],
+  "archetype": "Changeling tribal — chaos & identity manipulation",
+  "report_alias": [
+   "Morophon"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/8/4/84238335-e08c-421c-b9b9-70a679ff2967.jpg"
+ },
+ {
+  "key": "tam",
+  "deck": "Colour Myopia",
+  "commander": "Tam, Mindful First-Year",
+  "colors": [
+   "G",
+   "U"
+  ],
+  "archetype": "Colour manipulation / enchantment tax shell",
+  "report_alias": [
+   "Tam"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/6/c/6cb0f825-b75b-4f2a-803c-08142ca07e76.jpg"
+ },
+ {
+  "key": "bumbleflower",
+  "deck": "It's Giving",
+  "commander": "Ms. Bumbleflower",
+  "colors": [
+   "W",
+   "U",
+   "G"
+  ],
+  "archetype": "Political group hug / +1/+1 counter mass victory",
+  "report_alias": [
+   "Bumbleflower",
+   "Ms. Bumbleflower"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/4/2/42bbedc1-6b83-46b4-8b3b-a4e05ce77d87.jpg"
+ },
+ {
+  "key": "kynaios",
+  "deck": "The Garden Tax",
+  "commander": "Kynaios and Tiro of Meletis",
+  "colors": [
+   "W",
+   "U",
+   "R",
+   "G"
+  ],
+  "archetype": "Strategic group hug / land-acceleration tax garden",
+  "report_alias": [
+   "Kynaios & Tiro",
+   "Kynaios and Tiro"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/9/7/97fa8615-2b6c-445a-bcaf-44a7e847bf65.jpg"
+ },
+ {
+  "key": "f4",
+  "deck": "Fantastic Four",
+  "commander": "Invisible Woman",
+  "colors": [
+   "W",
+   "U",
+   "R",
+   "G"
+  ],
+  "archetype": "Strategic group hug / lifegain ecology",
+  "report_alias": [
+   "Fantastic Four",
+   "FF4"
+  ],
+  "portrait": "https://cards.scryfall.io/art_crop/front/8/d/8d239a23-9575-4202-804a-cab7c08a546d.jpg"
+ }
 ]
