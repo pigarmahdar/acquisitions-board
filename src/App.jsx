@@ -108,7 +108,23 @@ export default function App() {
     if (!editor) return
     const shapes = editor.getCurrentPageShapes().filter((s) => s.type === 'card' || s.type === 'deck')
     const bounds = boundsOf(shapes)
-    if (bounds) editor.zoomToBounds(bounds, { inset: 60, animation: { duration: 450 } })
+    if (bounds) {
+      // narrow viewports: fitting the whole 3600px ring shrinks cards to
+      // ~13px. shortcut: floor the opening zoom and pan from there; add a
+      // guided deck-by-deck tour when mobile needs a structured path.
+      // (computed from bounds+viewport: camera.z is stale mid-animation)
+      const fitZoom = Math.min(
+        window.innerWidth / (bounds.w + 120), window.innerHeight / (bounds.h + 120))
+      const minZoom = window.innerWidth < 720 ? 0.35 : 0.22
+      if (fitZoom < minZoom) {
+        const cx = bounds.x + bounds.w / 2, cy = bounds.y + bounds.h / 2
+        editor.zoomToBounds(
+          { x: cx - window.innerWidth / (2 * minZoom), y: cy - window.innerHeight / (2 * minZoom), w: window.innerWidth / minZoom, h: window.innerHeight / minZoom },
+          { targetZoom: minZoom, inset: 0, animation: { duration: 450 } })
+      } else {
+        editor.zoomToBounds(bounds, { inset: 60, animation: { duration: 450 } })
+      }
+    }
     else editor.zoomToFit({ animation: { duration: 450 } })
   }
 

@@ -150,6 +150,8 @@ required by its terms.
   warn, ok, dossier peek).
 - `node tools/shot-deeplinks.mjs` — verifies deep links, search fly-to,
   copy-link contents, board reset, and the intro legend.
+- `node tools/shot-mobile.mjs` — mobile audit at phone portrait/small/
+  landscape sizes: panel rects, overlap checks, tap interactions.
 
 If the board ever looks stale after pulling data changes, clear the site's
 localStorage (the canvas persists positions and replays only *missing* shapes).

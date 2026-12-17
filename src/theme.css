@@ -385,7 +385,40 @@ body[data-mode='day'] .search-results button:hover { background: rgba(0, 0, 0, 0
 .sr-meta { font: 400 10.5px/1.3 var(--sans); color: var(--ink-dim); }
 .search-empty { font: 400 11.5px/1.4 var(--sans); color: var(--ink-dim); padding: 10px; }
 
+@media (max-width: 1150px) {
+  /* tldraw's top/bottom slots overflow whenever both panels can't sit
+     side-by-side (phones, tablets, landscape phones, narrow windows),
+     so pin our panels to the viewport: share cluster under the title
+     bar, spotlight row above tldraw's own toolbar. */
+  .board-top { max-width: calc(100vw - 16px); }
+  .hud-title .sub { display: none; }
+  .hud-stats span:not(:first-child) { display: none; }
+  .board-share {
+    position: fixed; top: 62px; right: 8px; margin: 0;
+    max-width: calc(100vw - 16px); flex-wrap: wrap; justify-content: flex-end;
+  }
+  .board-spotlight-wrap { position: fixed; left: 8px; right: 8px; bottom: 120px; }
+  .board-spotlight { max-width: none; }
+  .board-queue { width: min(320px, calc(100vw - 16px)); }
+  .search-results { width: calc(100vw - 16px); }
+}
+
 @media (max-width: 720px) {
-  .intro-card { top: auto; bottom: 150px; }
-  .board-share { flex-wrap: wrap; justify-content: flex-end; max-width: 62vw; }
+  /* shortcut: title-bar stats reduce to "spent" on phones; add a stats
+     popover when mobile visitors need more. */
+  .board-top { gap: 10px; padding: 7px 10px; }
+  .board-share button, .case-switch button { padding: 10px 12px; }
+  .board-spotlight button { padding: 10px 12px; }
+  .board-spotlight .label { display: none; }
+  .board-search input { width: 148px; max-width: 38vw; padding: 9px 24px 9px 12px; }
+  .board-queue { max-height: 54vh; }
+  .search-results { max-height: 38vh; }
+  .intro-card { top: auto; bottom: 196px; max-height: 46vh; }
+}
+
+@media (max-height: 500px) {
+  /* short landscape phones: keep the intro between the pinned share
+     cluster (ends ~107px) and the spotlight row (starts ~120px from
+     bottom); content scrolls. */
+  .intro-card { top: 118px; bottom: auto; max-height: calc(100vh - 285px); }
 }
