@@ -7,6 +7,8 @@
    "U"
   ],
   "archetype": "Mono-blue control — steal & counterspell practice",
+  "overview": "Mono-blue control that steals your threats and counterspells the rest.",
+  "moxfield": "https://moxfield.com/decks/8YJM4Keif02Ifgi_v1UCBQ",
   "report_alias": [
    "Eluge",
    "Island, Pass"
@@ -22,6 +24,8 @@
    "U"
   ],
   "archetype": "Copy / mimicry garden",
+  "overview": "A Simic copy-and-mimicry garden that grows copies of everything it touches.",
+  "moxfield": "https://moxfield.com/decks/FwBMkxAUT02eDVVnFtuuzg",
   "report_alias": [
    "Ivy",
    "Copycat Garden"
@@ -37,6 +41,8 @@
    "U"
   ],
   "archetype": "Creature-type control — text-change & steal",
+  "overview": "Simic creature-type control: change what creatures are, then steal and bounce the ones that matter.",
+  "moxfield": "https://moxfield.com/decks/VnDK78bqhUiQ6qabrNjF0A",
   "report_alias": [
    "Gor Muldrak",
    "Gor"
@@ -52,6 +58,8 @@
    "U"
   ],
   "archetype": "Card draw punisher / group hug tax",
+  "overview": "An Azorius card-draw punisher: everyone draws, but greed gets taxed.",
+  "moxfield": "https://moxfield.com/decks/nNciTY0hE0yIDCywoTKC1g",
   "report_alias": [
    "Sokrates"
   ],
@@ -67,6 +75,8 @@
    "U"
   ],
   "archetype": "Mill / +1/+1 counters / group draw",
+  "overview": "Sultai mill and +1/+1 counters, with group draw feeding the engine.",
+  "moxfield": "https://moxfield.com/decks/blK4Ahk5E0adH3cVqhmmpQ",
   "report_alias": [
    "Wise Mothman",
    "Mothman"
@@ -83,6 +93,8 @@
    "W"
   ],
   "archetype": "Monarch damage sink / goad combat chaos",
+  "overview": "Naya monarch chaos that goads combat and turns the damage into a sink.",
+  "moxfield": "https://moxfield.com/decks/W_4VKxwoq0KAk8eav3uJ1A",
   "report_alias": [
    "Jared",
    "Kamikaze Highway"
@@ -99,6 +111,8 @@
    "R"
   ],
   "archetype": "Political gift-giving / donation economy",
+  "overview": "Jeskai political donation: give permanents away and tax the table for holding them.",
+  "moxfield": "https://moxfield.com/decks/QWE6MQhU0k2FAUbl1ksiCA",
   "report_alias": [
    "Zedruu"
   ],
@@ -116,6 +130,8 @@
    "G"
   ],
   "archetype": "Changeling tribal — chaos & identity manipulation",
+  "overview": "Five-colour Changeling tribal built on identity manipulation and chaos.",
+  "moxfield": "https://moxfield.com/decks/aj8VzUKlCUCX7IjapBlBMw",
   "report_alias": [
    "Morophon"
   ],
@@ -130,6 +146,8 @@
    "U"
   ],
   "archetype": "Colour manipulation / enchantment tax shell",
+  "overview": "Simic colour manipulation inside an enchantment-tax shell.",
+  "moxfield": "https://moxfield.com/decks/Je1I2ImbC02RIjPZyHaEsw",
   "report_alias": [
    "Tam"
   ],
@@ -145,6 +163,8 @@
    "G"
   ],
   "archetype": "Political group hug / +1/+1 counter mass victory",
+  "overview": "Bant political group hug that wins big on massed +1/+1 counters.",
+  "moxfield": "https://moxfield.com/decks/XVbKnzq8BUCVFb77QU_m6A",
   "report_alias": [
    "Bumbleflower",
    "Ms. Bumbleflower"
@@ -162,6 +182,8 @@
    "G"
   ],
   "archetype": "Strategic group hug / land-acceleration tax garden",
+  "overview": "Four-colour strategic group hug that taxes the ramp it hands out.",
+  "moxfield": "https://moxfield.com/decks/7hhnJ8LiREyLwNfODi1v0Q",
   "report_alias": [
    "Kynaios & Tiro",
    "Kynaios and Tiro"
@@ -179,6 +201,8 @@
    "G"
   ],
   "archetype": "Strategic group hug / lifegain ecology",
+  "overview": "Four-colour strategic group hug built on a lifegain ecology.",
+  "moxfield": "https://moxfield.com/decks/RMWeAbHdLXysyfODANc9Fw",
   "report_alias": [
    "Fantastic Four",
    "FF4"

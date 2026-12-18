@@ -26,10 +26,6 @@ await spot.click()
 await page.waitForTimeout(1200)
 await page.screenshot({ path: '/tmp/board-i-3-spotlight.png' })
 
-await page.getByRole('button', { name: 'slot-first queue' }).click()
-await page.waitForTimeout(800)
-await page.screenshot({ path: '/tmp/board-i-4-queue.png' })
-
 await page.getByRole('button', { name: /noir|daylight/ }).click()
 await page.waitForTimeout(1200)
 await page.screenshot({ path: '/tmp/board-i-5-day.png' })

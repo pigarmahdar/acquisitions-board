@@ -70,12 +70,12 @@ console.log('search: page =', await pageName(), '(want 2026-12-13)')
 console.log('search: dossier =', await editingName(), "(want 'Back to Basics')")
 await page.screenshot({ path: '/tmp/board-x-4-search.png' })
 
-// 6) copy link: after focusing a card, clipboard holds a card deep link
-await page.getByRole('button', { name: 'copy link' }).click()
+// 6) copy link to this view: after focusing a card, clipboard holds a card deep link
+await page.getByRole('button', { name: 'copy link to this view' }).click()
 await page.waitForTimeout(600)
 const clip = await page.evaluate(() => navigator.clipboard.readText())
-console.log('copy link clipboard:', clip)
-console.log('copy link ok:', clip.includes('card=Back+to+Basics') || clip.includes('card=Back%20to%20Basics'))
+console.log('copy link to this view clipboard:', clip)
+console.log('copy link to this view ok:', clip.includes('card=Back+to+Basics') || clip.includes('card=Back%20to%20Basics'))
 
 // 7) reset board: move a card, reset twice (confirm), shapes rebuilt, verdicts cleared
 await page.evaluate(() => {

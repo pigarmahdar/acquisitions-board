@@ -1,7 +1,7 @@
 // Usage: node tools/shot-mobile.mjs [baseUrl]
 // Mobile audit: portrait phone (390x844), small phone (360x640), landscape
 // (844x390). Screenshots /tmp/board-m-*.png; prints panel rects + overlap
-// checks and exercises tap interactions (spotlight, queue, search, case).
+// checks and exercises tap interactions (spotlight, search, case).
 import { chromium } from 'playwright'
 
 const base = process.argv[2] ?? 'http://localhost:5173/'
@@ -56,15 +56,6 @@ async function load({ width, height }, name, interact = false) {
     await spotBtn.tap().catch((e) => console.log('spotlight tap failed:', e.message.split('\n')[0]))
     await page.waitForTimeout(800)
     await page.screenshot({ path: `/tmp/board-m-3-${name}-spotlight.png` })
-
-    // queue open
-    await page.getByRole('button', { name: 'slot-first queue' }).tap()
-    await page.waitForTimeout(600)
-    const q = await page.locator('.board-queue').boundingBox().catch(() => null)
-    console.log('queue rect:', q && { w: Math.round(q.width), h: Math.round(q.height), x: Math.round(q.x), y: Math.round(q.y) })
-    await page.screenshot({ path: `/tmp/board-m-4-${name}-queue.png` })
-    await page.getByRole('button', { name: 'slot-first queue' }).tap()
-    await page.waitForTimeout(400)
 
     // search + tap result -> dossier should open on Dec page
     await page.locator('.board-search input').fill('Boil')

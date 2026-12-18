@@ -173,6 +173,38 @@ body[data-mode='day'] .deck-face {
 .pip-R { background: #d9645c; }
 .pip-G { background: #7bb661; }
 
+/* Selected-deck popover: sibling of .deck-face, counter-scaled in JS to a
+   constant on-screen size, placed right of the frame (or left near the
+   viewport edge). pointer-events re-enabled here for the Moxfield link. */
+.deck-popover {
+  position: absolute;
+  top: 0;
+  width: 230px;
+  pointer-events: auto;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+}
+.deck-pop-name { font: 700 14px/1.25 var(--serif); }
+.deck-pop-cmdr { font: 400 11px/1.4 var(--sans); color: var(--ink-dim); margin-bottom: 8px; }
+.deck-pop-overview { font: 400 12.5px/1.5 var(--sans); margin: 0 0 10px; }
+.deck-pop-link {
+  display: inline-block;
+  font: 600 11px/1 var(--sans);
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #14120f;
+  text-decoration: none;
+  cursor: pointer;
+}
+.deck-pop-link:hover { opacity: 0.9; }
+
 /* ---------------------------------------------------------------------- HUD
    Panels now live inside tldraw (TopPanel / SharePanel / NavigationPanel)
    so they share layout, collapse on mobile, and never need z-index hacks. */
@@ -196,7 +228,7 @@ body[data-mode='day'] .deck-face {
 .hud-title .sub { font: 400 11px/1 var(--sans); color: var(--ink-dim); }
 
 .case-switch { display: flex; gap: 6px; }
-.case-switch button, .board-share button, .board-queue button {
+.case-switch button, .board-share button {
   font: 600 11px/1 var(--sans);
   padding: 7px 12px;
   border-radius: 999px;
@@ -272,37 +304,6 @@ body[data-mode='day'] .deck-face {
   white-space: nowrap;
 }
 .board-spotlight button.clear { border-style: dashed; color: var(--ink-dim); }
-
-.board-queue {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 320px;
-  max-height: 62vh;
-  overflow-y: auto;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: 14px;
-  padding: 16px;
-  backdrop-filter: blur(10px);
-  color: var(--ink);
-}
-.board-queue h3 {
-  margin: 0 0 10px;
-  font: 700 13px/1.2 var(--serif);
-  letter-spacing: 0.02em;
-}
-.board-queue ol { margin: 0; padding-left: 18px; }
-.board-queue li { margin-bottom: 8px; }
-.board-queue li button {
-  text-align: left;
-  width: 100%;
-  border-radius: 8px;
-  padding: 8px 10px;
-  line-height: 1.45;
-  font-weight: 500;
-}
-.board-queue li button:hover { border-color: var(--accent); }
 
 /* ------------------------------------------------------- share extras */
 /* reset confirmation state */
@@ -399,7 +400,6 @@ body[data-mode='day'] .search-results button:hover { background: rgba(0, 0, 0, 0
   }
   .board-spotlight-wrap { position: fixed; left: 8px; right: 8px; bottom: 120px; }
   .board-spotlight { max-width: none; }
-  .board-queue { width: min(320px, calc(100vw - 16px)); }
   .search-results { width: calc(100vw - 16px); }
 }
 
@@ -411,7 +411,6 @@ body[data-mode='day'] .search-results button:hover { background: rgba(0, 0, 0, 0
   .board-spotlight button { padding: 10px 12px; }
   .board-spotlight .label { display: none; }
   .board-search input { width: 148px; max-width: 38vw; padding: 9px 24px 9px 12px; }
-  .board-queue { max-height: 54vh; }
   .search-results { max-height: 38vh; }
   .intro-card { top: auto; bottom: 196px; max-height: 46vh; }
 }

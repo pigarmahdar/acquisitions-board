@@ -46,9 +46,7 @@ export function BoardTopPanel() {
 }
 
 // ------------------------------------------------------- share (top-right)
-// Noir toggle + fit + queue + deep-link copy + board reset.
-// Queue list drops down from here so it's anchored to tldraw's top-right
-// instead of floating over the canvas.
+// Noir toggle + fit + deep-link copy + help + board reset.
 export function BoardSharePanel() {
   const ctx = useBoard()
   const editor = useEditor()
@@ -58,7 +56,7 @@ export function BoardSharePanel() {
   useEffect(() => () => timersRef.current.forEach(clearTimeout), [])
   if (!ctx) return null
   const {
-    haul, hauls, mode, setMode, queueOpen, setQueueOpen, queue, locate,
+    haul, hauls, mode, setMode,
     spotlight, focusedCard, focusedDeck, fitView, locateNotes, resetBoard,
     showIntro, setShowIntro,
   } = ctx
@@ -112,18 +110,20 @@ export function BoardSharePanel() {
       <button onClick={locateNotes} title="Fly to the report's §5 case notes, right of the ring">
         case notes
       </button>
-      <button onClick={() => setQueueOpen(!queueOpen)} className={queueOpen ? 'on' : ''}>
-        slot-first queue
-      </button>
-      <button onClick={copyLink} className={copied ? 'on' : ''} title="Copy a link to this case, theme, and card/deck">
-        {copied ? 'link copied ✓' : 'copy link'}
+      <button
+        onClick={copyLink}
+        className={copied ? 'on' : ''}
+        title="Copy a link to this exact view — current case, spotlight theme, and selected or last-focused card/deck. Opening it lands on the same view (a card opens its dossier)."
+      >
+        {copied ? 'link copied ✓' : 'copy link to this view'}
       </button>
       <button
         onClick={() => setShowIntro(!showIntro)}
         className={showIntro ? 'on' : ''}
         title="How to read this board"
+        aria-label="Help — how to read this board"
       >
-        ?
+        help
       </button>
       <button
         onClick={onResetClick}
@@ -132,22 +132,6 @@ export function BoardSharePanel() {
       >
         {confirmReset ? 'reset — sure?' : 'reset board'}
       </button>
-      {queueOpen && (
-        <aside className="board-queue">
-          <h3>What I would slot first</h3>
-          <ol>
-            {queue.map((item, i) => {
-              const clean = item.replace(/\*\*/g, '')
-              const needle = clean.split(/[—→(]/)[0].split(',')[0].trim()
-              return (
-                <li key={i}>
-                  <button onClick={() => locate(needle)}>{clean}</button>
-                </li>
-              )
-            })}
-          </ol>
-        </aside>
-      )}
     </div>
   )
 }

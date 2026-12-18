@@ -166,13 +166,18 @@ export function setupBoard(editor) {
             key: d.key, deckName: d.deck, commander: d.commander,
             portrait: d.portrait,
             colors: d.colors,
+            overview: d.overview ?? '',
+            moxfield: d.moxfield ?? '',
           },
         })
-        // persisted boards keep pre-CDN props: refresh the image url in place
+        // persisted boards keep pre-CDN props: refresh image + overview/link in place
         if (!created) {
           const s = editor.getShape(deckId)
-          if (s && s.props.portrait !== d.portrait) {
-            editor.updateShape({ id: deckId, type: 'deck', props: { portrait: d.portrait } })
+          if (s && (s.props.portrait !== d.portrait || s.props.overview !== (d.overview ?? '') || s.props.moxfield !== (d.moxfield ?? ''))) {
+            editor.updateShape({
+              id: deckId, type: 'deck',
+              props: { portrait: d.portrait, overview: d.overview ?? '', moxfield: d.moxfield ?? '' },
+            })
           }
         }
       }
@@ -333,12 +338,17 @@ export function attachBoardProtection(editor) {
   })
 
   // Keep the dragged card on top so it never looks sliced under a deck.
+  // Decks come along too, so a selected deck's overview popover (rendered
+  // beside its frame) is not covered by neighbouring cards.
   const handleEvent = (info) => {
     if (info.name !== 'pointer_down') return
     const selected = editor.getSelectedShapeIds()
-    const cards = selected.filter((id) => editor.getShape(id)?.type === 'card')
-    if (cards.length) {
-      editor.bringToFront(cards)
+    const front = selected.filter((id) => {
+      const t = editor.getShape(id)?.type
+      return t === 'card' || t === 'deck'
+    })
+    if (front.length) {
+      editor.bringToFront(front)
     }
   }
   editor.on('event', handleEvent)

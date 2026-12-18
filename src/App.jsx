@@ -78,7 +78,6 @@ export default function App() {
   const [haul, setHaul] = useState(initialLink.haul)
   const [mode, setMode] = useState('noir')
   const [spotlight, setSpotlight] = useState(initialLink.theme)
-  const [queueOpen, setQueueOpen] = useState(false)
   const [focusedCard, setFocusedCard] = useState(initialLink.card?.name ?? null)
   const [focusedDeck, setFocusedDeck] = useState(initialLink.deck?.key ?? null)
   const [showIntro, setShowIntro] = useState(() => !introDismissed() && !initialLink.card && !initialLink.deck)
@@ -195,15 +194,6 @@ export default function App() {
     return locateDeckNow(pending.key)
   }
 
-  // queue items are prose fragments; find the card they name (existing behaviour)
-  const locate = (needle) => {
-    const editor = editorRef.current
-    if (!editor) return
-    const hit = editor.getCurrentPageShapes().find((s) =>
-      s.type === 'card' && s.props.name.toLowerCase().includes(needle.toLowerCase()))
-    if (hit) focusCard(hit.props.name, haul, { dossier: true })
-  }
-
   // --------------------------------------------------------------- board reset
   const doResetBoard = () => {
     const editor = editorRef.current
@@ -212,7 +202,6 @@ export default function App() {
     setSpotlight(null)
     setFocusedCard(null)
     setFocusedDeck(null)
-    setQueueOpen(false)
     editor.setCurrentPage(pagesRef.current[haul])
     setTimeout(fitView, 60)
   }
@@ -241,7 +230,7 @@ export default function App() {
   // cleanup protection listeners on unmount (hot-reload safe)
   useEffect(() => () => disposeRef.current?.(), [])
 
-  // case switch (+ deferred cross-haul focus from search/queue/deep links)
+  // case switch (+ deferred cross-haul focus from search/deep links)
   useEffect(() => {
     const editor = editorRef.current
     if (!editor) return
@@ -288,13 +277,6 @@ export default function App() {
 
   useEffect(() => { applySpotlight(spotlight) }, [spotlight]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const queue = []
-  for (const sec of rep.sections) {
-    for (const b of sec.blocks) {
-      if (b.type === 'list' && sec.title.startsWith('6.')) queue.push(...b.numbered)
-    }
-  }
-
   const dismissIntro = () => {
     setShowIntro(false)
     rememberIntroDismissed()
@@ -317,11 +299,10 @@ export default function App() {
     haul, hauls, haulTitle, stats, setHaul,
     mode, setMode,
     spotlight, setSpotlight, themes,
-    queue, queueOpen, setQueueOpen, locate,
     cards, decks, focusCard, focusDeck, fitView, locateNotes, resetBoard: doResetBoard,
     focusedCard, focusedDeck, showIntro, setShowIntro,
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [haul, stats, mode, spotlight, themes, queue, queueOpen, focusedCard, focusedDeck, showIntro])
+  }), [haul, stats, mode, spotlight, themes, focusedCard, focusedDeck, showIntro])
 
   return (
     <div className="board-app">
@@ -349,7 +330,6 @@ export default function App() {
               <li>Messed up the board? <b>Reset board</b> (top right) restores it.</li>
             </ul>
             <div className="intro-actions">
-              <button onClick={() => { dismissIntro(); setQueueOpen(true) }}>Show me the slot-first queue</button>
               <button onClick={dismissIntro}>Got it</button>
             </div>
           </aside>

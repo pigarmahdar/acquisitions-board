@@ -124,11 +124,14 @@ export class DeckShapeUtil extends BaseBoxShapeUtil {
     commander: T.string,
     portrait: T.string,
     colors: T.arrayOf(T.string).optional(),
+    overview: T.string.optional(),
+    moxfield: T.string.optional(),
   }
 
   getDefaultProps() {
     return {
       w: 220, h: 300, key: '', deckName: '', commander: '', portrait: '', colors: [],
+      overview: '', moxfield: '',
     }
   }
 
@@ -146,21 +149,9 @@ export class DeckShapeUtil extends BaseBoxShapeUtil {
   }
 
   component(shape) {
-    const p = shape.props
     return (
       <HTMLContainer style={{ pointerEvents: 'none' }}>
-        <div className="deck-face">
-          <img src={p.portrait} alt={p.commander} draggable={false} />
-          <div className="deck-scrim">
-            <div className="deck-name">{p.deckName}</div>
-            <div className="deck-cmdr">{p.commander}</div>
-            <div className="deck-pips">
-              {(p.colors || []).map((c) => (
-                <span key={c} className={`pip pip-${c}`}>{c}</span>
-              ))}
-            </div>
-          </div>
-        </div>
+        <DeckFace shape={shape} util={this} />
       </HTMLContainer>
     )
   }
@@ -171,6 +162,74 @@ export class DeckShapeUtil extends BaseBoxShapeUtil {
     p.roundRect(0, 0, w, h, 12)
     return p
   }
+}
+
+// Clicking a commander selects its frame; while selected, a popover beside
+// the frame shows the deck's one-sentence overview and its Moxfield link
+// (when decks.json has one). The popover is a sibling of .deck-face (which
+// clips via overflow:hidden) and re-enables pointer events for the link;
+// stopPropagation keeps link clicks from starting a canvas drag.
+function DeckFace({ shape, util }) {
+  const p = shape.props
+  const selected = useValue(
+    'deck-selected',
+    () => util.editor.getSelectedShapeIds().includes(shape.id),
+    [shape.id],
+  )
+  // Shape HTML scales with canvas zoom, so counter-scale the popover to a
+  // constant on-screen size; flip it to the deck's left when the right side
+  // would run off the viewport (e.g. a phone tap on a ring deck).
+  const zoom = useValue('deck-zoom', () => util.editor.getZoomLevel(), [])
+  const placeLeft = useValue('deck-pop-side', () => {
+    const b = util.editor.getShapePageBounds(shape.id)
+    if (!b) return false
+    return util.editor.pageToScreen({ x: b.x + b.w, y: b.y }).x > window.innerWidth - 250
+  }, [shape.id])
+  const stop = (e) => e.stopPropagation()
+  return (
+    <>
+      <div className="deck-face">
+        <img src={p.portrait} alt={p.commander} draggable={false} />
+        <div className="deck-scrim">
+          <div className="deck-name">{p.deckName}</div>
+          <div className="deck-cmdr">{p.commander}</div>
+          <div className="deck-pips">
+            {(p.colors || []).map((c) => (
+              <span key={c} className={`pip pip-${c}`}>{c}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+      {selected && (p.overview || p.moxfield) && (
+        <div
+          className="deck-popover"
+          onPointerDown={stop}
+          style={{
+            transform: `scale(${1 / zoom})`,
+            transformOrigin: placeLeft ? 'top right' : 'top left',
+            left: placeLeft ? undefined : `calc(100% + ${12 / zoom}px)`,
+            right: placeLeft ? `calc(100% + ${12 / zoom}px)` : undefined,
+          }}
+        >
+          <div className="deck-pop-name">{p.deckName}</div>
+          <div className="deck-pop-cmdr">{p.commander}</div>
+          {p.overview && <p className="deck-pop-overview">{p.overview}</p>}
+          {p.moxfield && (
+            <a
+              className="deck-pop-link"
+              href={p.moxfield}
+              target="_blank"
+              rel="noreferrer"
+              onPointerDown={stop}
+              onClick={stop}
+            >
+              View deck on Moxfield ↗
+            </a>
+          )}
+        </div>
+      )}
+    </>
+  )
 }
 
 // ------------------------------------------------------------- verdict engine

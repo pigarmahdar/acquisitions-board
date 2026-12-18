@@ -53,22 +53,27 @@ Manual redeploy: `gh workflow run "Deploy to GitHub Pages" --ref main`.
   reason (e.g. "Boil is R-illegal in Island, Pass").
 - **Double-click a card** to peek at its dossier (the report's prose, prices,
   foil status). Click away to close.
+- **Click a commander frame** to pop a deck card beside it: a one-sentence
+  overview of the deck (`overview` in `data/decks.json`) and, where recorded,
+  a **View deck on Moxfield** link (`moxfield` URL). Click away to close.
 - **Case switcher** (top bar): 27 Nov 2026 vs 13 Dec 2026. Stats morph with it.
 - **Spotlight** (bottom bar): dims everything outside one theme cluster.
-- **Slot-first queue**: the report's §6 list; click an item to fly to that card.
 - **☾ noir / ☀ daylight** toggle, top right.
 - **Search** (bottom bar): fly to any card (opens its dossier) or deck, across
   both cases — no case-switching needed.
 - **Case notes** button: flies to the §5 notes column right of the ring
   (excluded from fit view so the board itself stays large).
 - **Reset board**: restores the original layout, clearing your drags (asks to
-  confirm). **?** reopens the "How to read this board" legend.
+  confirm). **Help** reopens the "How to read this board" legend.
 
 ### Deep links
 
 The URL always reflects what you're looking at, so links can be shared from
-the website, notes, or socials. **Copy link** (top right) copies a link to the
-current case/theme plus the selected or last-focused card/deck.
+the website, notes, or socials. **Copy link to this view** (top right) copies
+a shareable URL to *this exact view* — not just the homepage: the current
+case and spotlight theme, plus the selected (or last-focused) card/deck if
+you've flown to one. Opening it lands on the same view; a card link also
+opens that card's dossier.
 
 | Param | Values | Notes |
 |---|---|---|
@@ -111,7 +116,10 @@ them to `EXTRA` in `tools/build_cards.py`.
   theme cluster, report role text, and `image` (Scryfall CDN url — the
   purchased printing for Dec, default printing otherwise).
 - `data/decks.json` — the 12 commanders, colours, archetypes, report aliases,
-  and `portrait` (Scryfall art-crop CDN url).
+  and `portrait` (Scryfall art-crop CDN url). Optional `overview` (one sentence
+  shown on the selected-deck popover) and `moxfield` (deck URL) fields live
+  here too and survive `build_cards.py` regeneration, which only rewrites
+  `portrait`.
 - `data/reports/*.json` — full structured parse of each report.
 
 ## Verdict rules
@@ -144,7 +152,7 @@ required by its terms.
 ## Dev / verification scripts
 
 - `node tools/shot.mjs <url> <out.png>` — screenshot a page (headless Chromium).
-- `node tools/shot-interactions.mjs` — walks case switch, spotlight, queue,
+- `node tools/shot-interactions.mjs` — walks case switch, spotlight,
   day mode; saves `/tmp/board-i-*.png`.
 - `node tools/shot-drag.mjs` — verifies the verdict engine (illegal bounce,
   warn, ok, dossier peek).
