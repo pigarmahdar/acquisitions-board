@@ -1,8 +1,9 @@
 // Usage: node tools/shot-drag.mjs [baseUrl]
-// Verifies: illegal placement bounces + keeps ❌ reason, off-plan drop stays +
-// ⚠️, mapped drop stays + ✅, double-click peeks the dossier.
-// Deck positions are read from the editor so the test survives layout changes.
-// Screenshots: /tmp/board-d-*.png
+// Verifies the curatorial drag model (there is no grading anymore):
+// a card dropped onto/near a deck stays where it was dropped — even a
+// colour-illegal pairing — can be dragged away again, and double-click
+// still peeks the dossier. Deck positions are read from the editor so the
+// test survives layout changes. Screenshots: /tmp/board-d-*.png
 import { chromium } from 'playwright'
 
 const base = process.argv[2] ?? 'http://localhost:5173/'
@@ -17,7 +18,7 @@ await page.waitForTimeout(2500)
 
 const read = (name) => page.evaluate((name) => {
   const s = window.__editor.getCurrentPageShapes().find((sh) => sh.props.name === name)
-  return { x: Math.round(s.x), y: Math.round(s.y), v: s.props.verdict, note: s.props.verdictNote }
+  return { x: Math.round(s.x), y: Math.round(s.y), v: s.props.verdict }
 }, name)
 
 const deckBox = (key) => page.evaluate((key) => {
@@ -25,6 +26,14 @@ const deckBox = (key) => page.evaluate((key) => {
   const s = e.getCurrentPageShapes().find((sh) => sh.type === 'deck' && sh.props.key === key)
   return { x: s.x, y: s.y, w: s.props.w, h: s.props.h }
 }, key)
+
+const centreInDeck = (name, key) => page.evaluate(([name, key]) => {
+  const e = window.__editor
+  const c = e.getCurrentPageShapes().find((sh) => sh.props.name === name)
+  const d = e.getCurrentPageShapes().find((sh) => sh.type === 'deck' && sh.props.key === key)
+  const cx = c.x + c.props.w / 2, cy = c.y + c.props.h / 2
+  return cx >= d.x && cx <= d.x + d.props.w && cy >= d.y && cy <= d.y + d.props.h
+}, [name, key])
 
 // place a card at a page point, then frame a camera target at zoom 1
 const stage = (name, x, y, frame) => page.evaluate(([name, x, y, frame]) => {
@@ -57,40 +66,26 @@ const dragTo = async (cardName, deckKey) => {
 const eluge = await deckBox('eluge')
 const morophon = await deckBox('morophon')
 
-// 1) illegal: Boil (R) staged inside Eluge (mono-U) -> ❌ + bounce on release
-await stage('Boil', eluge.x + 10, eluge.y + 10)
-await page.waitForTimeout(400)
-console.log('staged inside eluge:', JSON.stringify(await read('Boil')), '(want v:bad)')
-await page.mouse.click(400, 900) // neutral click = real pointer_up
-await page.waitForTimeout(400)
-const bounced = await read('Boil')
-console.log('after release:', JSON.stringify(bounced), '(want v:bad + reason kept, position bounced)')
-await page.screenshot({ path: '/tmp/board-d-1-illegal.png' })
-
-// 2) legal off-plan: Thought Scour onto Eluge -> ⚠️ + stays
-// staged above the deck: at zoom 1, below-the-deck spots hide under the HUD
-await stage('Thought Scour', eluge.x + 10, eluge.y - 290,
+// 1) no grading: Boil (R) dropped onto Eluge (mono-U) simply stays there
+await stage('Boil', eluge.x + 10, eluge.y - 290,
   { x: eluge.x + eluge.w / 2, y: eluge.y + eluge.h / 2 })
-await dragTo('Thought Scour', 'eluge')
-console.log('off-plan drop:', JSON.stringify(await read('Thought Scour')), '(want v:warn + stays)')
-await page.screenshot({ path: '/tmp/board-d-2-warn.png' })
+await dragTo('Boil', 'eluge')
+console.log('drop on eluge:', JSON.stringify(await read('Boil')),
+  'centre in deck:', await centreInDeck('Boil', 'eluge'), "(want centre=true, v:'')")
+await page.screenshot({ path: '/tmp/board-d-1-stays.png' })
 
-// 3) mapped home: Boil onto Morophon -> ✅ + stays
+// 2) the visitor's call can change: drag it away again, onto Morophon
 await stage('Boil', morophon.x + 10, morophon.y - 290,
   { x: morophon.x + morophon.w / 2, y: morophon.y + morophon.h / 2 })
 await dragTo('Boil', 'morophon')
-console.log('mapped drop:', JSON.stringify(await read('Boil')), '(want v:ok + stays)')
-await page.screenshot({ path: '/tmp/board-d-3-ok.png' })
+console.log('moved to morophon:', JSON.stringify(await read('Boil')),
+  'centre in deck:', await centreInDeck('Boil', 'morophon'), "(want centre=true, v:'')")
+await page.screenshot({ path: '/tmp/board-d-2-moved.png' })
 
-// 4) double-click peek (dossier renders while editing)
-await page.evaluate(() => {
-  const e = window.__editor
-  const b = e.getCurrentPageShapes().find((s) => s.props.name === 'Back to Basics')
-  e.zoomToBounds({ x: b.x - 150, y: b.y - 150, w: 600, h: 600 }, {
-    targetZoom: 1,
-    animation: { duration: 200 },
-  })
-})
+// 3) double-click peek (dossier renders while editing). Stage the card clear
+// of the pile first: in a random jumble it may sit under a neighbour, and a
+// buried card's img can't receive the dblclick.
+await stage('Back to Basics', 1800, 350, { x: 1875, y: 455 })
 await page.waitForTimeout(700)
 await page.locator('img[alt="Back to Basics"]').dblclick()
 await page.waitForTimeout(500)
@@ -99,7 +94,7 @@ console.log('editing after dblclick:', await page.evaluate(() => {
   const id = e.getEditingShapeId()
   return id ? e.getShape(id)?.props?.name : null
 }), "(want 'Back to Basics')")
-await page.screenshot({ path: '/tmp/board-d-4-flip.png' })
+await page.screenshot({ path: '/tmp/board-d-3-flip.png' })
 
 await browser.close()
 console.log('done')

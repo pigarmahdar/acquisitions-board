@@ -77,22 +77,31 @@ const clip = await page.evaluate(() => navigator.clipboard.readText())
 console.log('copy link to this view clipboard:', clip)
 console.log('copy link to this view ok:', clip.includes('card=Back+to+Basics') || clip.includes('card=Back%20to%20Basics'))
 
-// 7) reset board: move a card, reset twice (confirm), shapes rebuilt, verdicts cleared
+// 7) reset board: drag a card far away, reset twice (confirm), shapes rebuilt
+// and cards re-scattered in the middle (spread centre = ring centre 1800,1400)
 await page.evaluate(() => {
   const e = window.__editor
   const s = e.getCurrentPageShapes().find((sh) => sh.props.name === 'Back to Basics')
-  e.updateShape({ id: s.id, type: 'card', x: s.x + 900, y: s.y + 500, props: { verdict: 'warn', verdictNote: 'stale' } })
+  e.updateShape({ id: s.id, type: 'card', x: s.x + 900, y: s.y + 500 })
 })
 await page.waitForTimeout(400)
 await page.getByRole('button', { name: 'reset board' }).click()
 await page.getByRole('button', { name: /reset — sure/ }).click()
 await page.waitForTimeout(2500)
 const afterReset = await page.evaluate(() => {
-  const cs = window.__editor.getCurrentPageShapes().filter((s) => s.type === 'card')
-  const b = cs.find((s) => s.props.name === 'Back to Basics')
-  return { count: cs.length, verdict: b?.props.verdict, note: b?.props.verdictNote }
+  const shapes = window.__editor.getCurrentPageShapes()
+  const cs = shapes.filter((s) => s.type === 'card')
+  const ds = shapes.filter((s) => s.type === 'deck')
+  const dists = cs.map((c) => Math.hypot(c.x + c.props.w / 2 - 1800, c.y + c.props.h / 2 - 1400))
+  return {
+    count: cs.length,
+    decks: ds.length,
+    strings: shapes.filter((s) => s.meta?.part === 'string').length,
+    maxDistFromCentre: Math.round(Math.max(...dists)),
+    allVerdictEmpty: cs.every((c) => !c.props.verdict),
+  }
 })
-console.log('reset:', JSON.stringify(afterReset), "(want count=44, stale warn cleared; mapped cards legitimately restart at verdict ok)")
+console.log('reset:', JSON.stringify(afterReset), '(want count=44, decks=12, strings=0, maxDist<600, allVerdictEmpty=true)')
 await page.screenshot({ path: '/tmp/board-x-5-reset.png' })
 
 // 8) intro card: fresh context shows it, dismiss sticks

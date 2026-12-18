@@ -1,11 +1,153 @@
-# The Board — Acquisition Reports as an Interactive Canvas
+# The Board — Curate the Haul
 
-A FigJam-style infinite canvas where each MTG acquisition report is a case file:
-12 commander decks on a ring, cards scattered in clusters near the deck the
-report says they belong to, red string showing the connections, and a live
-verdict engine that grades any card you drag onto any deck.
+Every acquisition report is a case file, and this board hands you the case:
+twelve commander decks on a ring, and the haul's cards jumbled in a pile in
+the middle. Nothing is pre-placed and nothing is graded. Drag each card to
+the commander you think it belongs to — onto its frame, or fanned around it —
+read its dossier, check the deck's overview and full list on Moxfield, and
+build the arrangement you believe in. Your board saves in your browser;
+**reset board** scatters a fresh jumble whenever you want to start the
+argument again.
 
-Built on the [tldraw SDK](https://tldraw.dev) (hobby license — see below).
+Built on the [tldraw SDK](https://tldraw.dev) (hobby license — see
+*Deploying & license* below).
+
+## Curate the haul
+
+- **Drag cards to commanders.** Park a card on or near a frame to claim it
+  belongs there. There are no right answers and no penalties — the pile is
+  yours to sort, re-sort, or argue with. Positions persist in your browser.
+- **Cards start jumbled in the middle** of the ring, overlapping at random
+  angles. Grabbing a buried card brings it to the front.
+- **Double-click a card** to peek at its dossier: what the report says the
+  card is for, its prices, and foil status. Click away to close.
+- **Click a commander frame** to pop a card beside it: a one-sentence
+  overview of the deck and a **View deck on Moxfield** link to the full
+  deck list. Click away to close.
+- **Search** (bottom bar): fly to any card (opens its dossier) or deck,
+  across both cases — no case-switching needed.
+- **Spotlight** (bottom bar): dims everything outside one theme cluster.
+- **Case switcher** (top bar): switch hauls; the stats morph with it.
+- **Case notes** button: flies to the report's §5 notes column right of the
+  ring (excluded from fit view so the board itself stays large).
+- **☾ noir / ☀ daylight** toggle, **fit view**, and **help** (reopens the
+  "How to read this board" legend), top right.
+- **Reset board** (top right, asks to confirm): decks back on the ring and
+  cards re-scattered fresh in the middle, clearing your arrangement.
+- On phones the HUD panels pin clear of tldraw's own chrome, tap targets
+  grow, and the opening view floors its zoom so the pile opens readable.
+
+### Share a view (deep links)
+
+The URL always reflects what you're looking at, so views can be shared from
+the website, notes, or socials. **Copy link to this view** (top right)
+copies a shareable URL to *this exact view* — current case, spotlight theme,
+and the selected (or last-focused) card/deck. Opening it lands on the same
+view; a card link also opens that card's dossier. (Your full card
+arrangement lives in your browser, not in the link.)
+
+| Param | Values | Notes |
+|---|---|---|
+| `haul` | `2026-11-27` · `2026-12-13` | omitted for the default case |
+| `theme` | e.g. `Lock pieces` | spotlight dimming; case-insensitive |
+| `card` | card name or slug, e.g. `Boil`, `boil` | flies there and opens the dossier; implies its haul |
+| `deck` | deck key, deck-name slug, or commander slug, e.g. `eluge`, `island-pass` | flies to the deck frame |
+
+Examples: `?haul=2026-12-13&card=Boil` opens Boil's dossier on the Dec board;
+`?theme=Lock+pieces` shows only the lock pieces at full opacity.
+
+---
+
+## How it's built
+
+### Stack
+
+A React + Vite single-page app on the tldraw SDK, deployed as static files
+to GitHub Pages. Card and commander images are Scryfall CDN URLs stored in
+JSON — no image files are downloaded or committed. Local development needs
+no license key; production does (see *Deploying & license*).
+
+### Board model (`src/board.js`, `src/shapes.jsx`)
+
+- **Layout.** Twelve decks sit on a ring (`CX 1800, CY 1400, R 1500`). Cards
+  start in a golden-angle spiral around the ring centre — successive cards
+  land ~137° apart, so report-order neighbours scatter instead of lining
+  up — with spacing scaled to keep the spread's footprint (~430 units
+  radius) similar for 33- and 44-card hauls, plus position jitter and
+  random rotation. The report's §5 case notes form a column right of the
+  ring.
+- **Card shapes** are custom tldraw shapes: front face is the card image
+  (plus a foil chip); entering the editing state (double-click) swaps in
+  the dossier face.
+- **Deck shapes** are portrait art-crops with a scrim naming the deck and
+  commander. While a deck is selected, a popover beside the frame shows
+  its `overview` sentence and Moxfield link. Because shape HTML scales
+  with canvas zoom, the popover counter-scales to a constant on-screen
+  size and flips to the deck's left near the viewport edge.
+- **HUD panels live in tldraw's own slots** (`src/hud.jsx`): top panel
+  (title, case switcher, stats), share panel (noir toggle, fit view, case
+  notes, copy link, help, reset), and the bottom spotlight/search bar.
+  Only navigation tools (select, hand, zoom, laser) are enabled, so the
+  board can't be scribbled over by accident.
+- **Fit view** frames decks + cards and deliberately excludes the
+  case-notes column; on narrow screens it floors the zoom and centres on
+  the ring, which is where the pile is.
+
+### State, persistence, and migration
+
+App state (current haul, spotlight theme, focused card/deck, intro card)
+lives in `src/App.jsx` and is mirrored into the URL with
+`history.replaceState`, which is what makes deep links and
+**copy link to this view** work. The canvas itself persists in the browser
+(tldraw `persistenceKey`). On load, `setupBoard` creates only *missing*
+shapes and refreshes changed props (images, overviews, links) in place —
+so data updates land without wiping anyone's arrangement. Boards saved
+under an earlier layout that pre-placed cards with connecting strings are
+migrated the same way: the old string shapes are stripped on load, card
+positions are kept, and only **reset board** re-scatters. (The card schema
+keeps `verdict`/`verdictNote` props for the same reason: old saved
+documents must still load, even though verdicts themselves are gone.)
+
+Board furniture is delete-protected (cards, decks, and case notes can't be
+removed; the reset wipe is the one deliberate exception), and grabbing a
+card or deck brings it to the front so popovers and dragged cards are
+never buried.
+
+### Data pipeline
+
+- `tools/parse_reports.py` parses the vault's acquisition-report markdown
+  into `data/reports/*.json` (sections, blocks, stats).
+- `tools/build_cards.py` inventories each report's card tables and bold
+  bullets (plus prose-only cards listed in `EXTRA`), resolves every card
+  via the Scryfall API (cached in `tools/.cache/scry`), and writes
+  `data/cards.json`: per-card Scryfall metadata (cmc, colour identity,
+  oracle text, prices), theme, report role text, purchase price (Dec haul
+  from the ManaBox CSV; Nov from prices stated in the report), and the
+  Scryfall CDN `image` (the purchased printing for Dec). It also writes
+  commander `portrait` (art-crop) URLs into `data/decks.json`.
+- `data/decks.json` holds the 12 commanders: colours, archetypes, report
+  aliases, portraits, and per-deck `overview` + `moxfield` fields. Those
+  fields survive regeneration, which only rewrites `portrait`.
+
+### Adding a new acquisition report
+
+1. Write `Acquisitions/YYYY-MM-DD Acquisition Report.md` in the vault, same
+   shape as the existing ones (`##` sections, `###` theme subsections,
+   markdown tables and bullets).
+2. `python3 tools/parse_reports.py` — parses the vault reports into
+   `data/reports/*.json`.
+3. `python3 tools/build_cards.py` — resolves every card via the Scryfall
+   API and rewrites `data/cards.json` / commander portraits.
+4. Add the new haul's title to `src/data.js` (`hauls`, `haulTitle`). Its
+   cards will jumble into the middle like the others — no placement work.
+
+New commander or deck: add it to `data/decks.json` and the `COMMANDERS`
+map in `tools/build_cards.py`, then run both scripts. The deck frames use
+Scryfall **art crops** (the `portrait` url), so they read as portraits at
+any frame size.
+
+If a report mentions cards only in prose (not tables or bold bullets), add
+them to `EXTRA` in `tools/build_cards.py`.
 
 ## Run it
 
@@ -22,7 +164,7 @@ npm run build
 npm run preview    # or: python3 -m http.server -d dist
 ```
 
-## Deploying (GitHub Pages)
+## Deploying & license (GitHub Pages)
 
 Repo: https://github.com/pigarmahdar/acquisitions-board (public)
 Live: https://pigarmahdar.github.io/acquisitions-board/
@@ -35,100 +177,12 @@ was enabled once with:
 gh api --method POST repos/pigarmahdar/acquisitions-board/pages -f build_type=workflow
 ```
 
-The workflow injects `VITE_TLDRAW_KEY` from the repo's Actions secrets —
-see the license section below; **the live canvas stays blank without it**.
-
 Project sites are served from `/acquisitions-board/`, so production builds
 default to that base path (`vite.config.js`). To move to a custom domain:
 add `public/CNAME` containing the domain and point DNS at GitHub Pages —
 the workflow detects the CNAME file and builds with base `/` automatically.
 
 Manual redeploy: `gh workflow run "Deploy to GitHub Pages" --ref main`.
-
-## Using the board
-
-- **Drag cards anywhere.** Positions persist in your browser (localStorage).
-- **Drop a card onto a deck** for a verdict: ✅ the report's stated home ·
-  ⚠️ legal but off-plan · ❌ illegal — the card bounces back and keeps the
-  reason (e.g. "Boil is R-illegal in Island, Pass").
-- **Double-click a card** to peek at its dossier (the report's prose, prices,
-  foil status). Click away to close.
-- **Click a commander frame** to pop a deck card beside it: a one-sentence
-  overview of the deck (`overview` in `data/decks.json`) and, where recorded,
-  a **View deck on Moxfield** link (`moxfield` URL). Click away to close.
-- **Case switcher** (top bar): 27 Nov 2026 vs 13 Dec 2026. Stats morph with it.
-- **Spotlight** (bottom bar): dims everything outside one theme cluster.
-- **☾ noir / ☀ daylight** toggle, top right.
-- **Search** (bottom bar): fly to any card (opens its dossier) or deck, across
-  both cases — no case-switching needed.
-- **Case notes** button: flies to the §5 notes column right of the ring
-  (excluded from fit view so the board itself stays large).
-- **Reset board**: restores the original layout, clearing your drags (asks to
-  confirm). **Help** reopens the "How to read this board" legend.
-
-### Deep links
-
-The URL always reflects what you're looking at, so links can be shared from
-the website, notes, or socials. **Copy link to this view** (top right) copies
-a shareable URL to *this exact view* — not just the homepage: the current
-case and spotlight theme, plus the selected (or last-focused) card/deck if
-you've flown to one. Opening it lands on the same view; a card link also
-opens that card's dossier.
-
-| Param | Values | Notes |
-|---|---|---|
-| `haul` | `2026-11-27` · `2026-12-13` | omitted for the default case |
-| `theme` | e.g. `Lock pieces` | spotlight dimming; case-insensitive |
-| `card` | card name or slug, e.g. `Boil`, `boil` | flies there and opens the dossier; implies its haul |
-| `deck` | deck key, deck-name slug, or commander slug, e.g. `eluge`, `island-pass` | flies to the deck frame |
-
-Examples: `?haul=2026-12-13&card=Boil` opens Boil's dossier on the Dec board;
-`?theme=Lock+pieces` shows only the lock pieces at full opacity.
-
-## Adding a new acquisition report
-
-1. Write `Acquisitions/YYYY-MM-DD Acquisition Report.md` in the vault, same
-   shape as the existing ones (`##` sections, `###` theme subsections, markdown
-   tables and bullets).
-2. `python3 tools/parse_reports.py` — parses the vault reports into
-   `data/reports/*.json`.
-3. `python3 tools/build_cards.py` — resolves every card via the Scryfall API
-   (cached in `tools/.cache/scry`), copies any ManaBox-csv prices, and writes
-   `data/cards.json` plus commander `portrait` urls in `data/decks.json`.
-   Images are Scryfall CDN urls — nothing is downloaded or committed.
-4. New report IDs get picked up from `data/reports/index.json`; add its title
-   to `src/data.js` (`hauls`, `haulTitle`) and — if the report has a §4
-   "cleanest mapping" list — the board pre-slots it automatically.
-
-New commander or deck: add it to `data/decks.json` and the `COMMANDERS` map in
-`tools/build_cards.py`, then run both scripts. The deck frames use Scryfall
-**art crops** (the `portrait` url in `decks.json`), so they read as portraits
-at any frame size.
-
-If a report mentions cards only in prose (not tables or bold bullets), add
-them to `EXTRA` in `tools/build_cards.py`.
-
-## Layout of the data
-
-- `data/cards.json` — per card: scryfall metadata (cmc, colour identity,
-  oracle text, prices), purchase price (Dec from the ManaBox CSV; Nov mostly
-  null — that CSV no longer exists, only the prices stated in the report),
-  theme cluster, report role text, and `image` (Scryfall CDN url — the
-  purchased printing for Dec, default printing otherwise).
-- `data/decks.json` — the 12 commanders, colours, archetypes, report aliases,
-  and `portrait` (Scryfall art-crop CDN url). Optional `overview` (one sentence
-  shown on the selected-deck popover) and `moxfield` (deck URL) fields live
-  here too and survive `build_cards.py` regeneration, which only rewrites
-  `portrait`.
-- `data/reports/*.json` — full structured parse of each report.
-
-## Verdict rules
-
-- ❌ illegal: the card's colour identity is not a subset of the deck's colours.
-- ✅ ok: the deck appears in the report's §4 "cleanest mapping" for that card.
-- ⚠️ warn: legal, but the report doesn't map it there.
-
-## tldraw license
 
 The tldraw SDK needs a license key in production. This project is personal /
 non-commercial, so request a free **hobby license** at
@@ -141,7 +195,8 @@ VITE_TLDRAW_KEY=your-key-here
 Keys encode the allowed hosts, so request the key for
 `pigarmahdar.github.io` (and re-request/update it when a custom domain is
 chosen). For GitHub Pages, store the same value as the repo secret
-`VITE_TLDRAW_KEY` instead — the deploy workflow reads it at build time.
+`VITE_TLDRAW_KEY` instead — the deploy workflow reads it at build time;
+**the live canvas stays blank without it**.
 
 Without a key the app runs fine on `localhost`/`127.0.0.1` (development
 mode), but on a public domain tldraw removes the canvas a few seconds
@@ -154,10 +209,10 @@ required by its terms.
 - `node tools/shot.mjs <url> <out.png>` — screenshot a page (headless Chromium).
 - `node tools/shot-interactions.mjs` — walks case switch, spotlight,
   day mode; saves `/tmp/board-i-*.png`.
-- `node tools/shot-drag.mjs` — verifies the verdict engine (illegal bounce,
-  warn, ok, dossier peek).
+- `node tools/shot-drag.mjs` — verifies curatorial dragging (a card dropped
+  anywhere stays there, can be dragged away again) and the dossier peek.
 - `node tools/shot-deeplinks.mjs` — verifies deep links, search fly-to,
-  copy-link contents, board reset, and the intro legend.
+  copy-link contents, board reset re-scatter, and the intro legend.
 - `node tools/shot-mobile.mjs` — mobile audit at phone portrait/small/
   landscape sizes: panel rects, overlap checks, tap interactions.
 

@@ -4,8 +4,9 @@ import {
 import { decks } from './data.js'
 
 // ---------------------------------------------------------------- card shape
-// `flipped` stays in the prop schema only so previously persisted docs load;
-// the dossier now renders from the editing state (double-click to peek).
+// `flipped` + `verdict`/`verdictNote` stay in the prop schema only so
+// previously persisted docs load; the dossier now renders from the editing
+// state (double-click to peek) and verdicts are no longer rendered.
 export class CardShapeUtil extends BaseBoxShapeUtil {
   static type = 'card'
   static props = {
@@ -77,20 +78,11 @@ function CardFace({ shape, util }) {
   return editing ? <CardBack shape={shape} /> : <CardFront shape={shape} />
 }
 
-function verdictBadge(verdict) {
-  if (verdict === 'ok') return { cls: 'v-ok', text: '✅' }
-  if (verdict === 'warn') return { cls: 'v-warn', text: '⚠️' }
-  if (verdict === 'bad') return { cls: 'v-bad', text: '❌' }
-  return null
-}
-
 function CardFront({ shape }) {
   const p = shape.props
-  const v = verdictBadge(p.verdict)
   return (
     <div className="card-face">
       <img src={p.image} alt={p.name} draggable={false} />
-      {v && <div className={`card-badge ${v.cls}`}>{v.text}</div>}
       {p.foil && <div className="card-foil">foil</div>}
     </div>
   )
@@ -98,7 +90,6 @@ function CardFront({ shape }) {
 
 function CardBack({ shape }) {
   const p = shape.props
-  const v = verdictBadge(p.verdict)
   return (
     <div className="card-face card-dossier">
       <div className="d-name">{p.name}</div>
@@ -108,7 +99,6 @@ function CardBack({ shape }) {
         {p.purchase ? <span>paid ${p.purchase.toFixed(2)}</span> : null}
       </div>
       <div className="d-role">{p.role}</div>
-      {v && <div className={`d-verdict ${v.cls}`}>{p.verdictNote}</div>}
     </div>
   )
 }
@@ -232,32 +222,4 @@ function DeckFace({ shape, util }) {
   )
 }
 
-// ------------------------------------------------------------- verdict engine
-// color-identity legality: card colors must be a subset of the deck's colors
-export function isLegal(card, deck) {
-  return (card.color_identity || []).every((c) => deck.colors.includes(c))
-}
 
-// The reports' "cleanest mapping" lists, parsed from the report JSON at load
-// time in board.js and stored here as deck-key -> card-name set.
-export const fitMap = new Map() // card name -> Set(deck key)
-
-export function registerFit(deckKey, cardName) {
-  if (!fitMap.has(cardName)) fitMap.set(cardName, new Set())
-  fitMap.get(cardName).add(deckKey)
-}
-
-export function verdictFor(card, deck) {
-  if (!isLegal(card, deck)) {
-    const bad = (card.color_identity || []).filter((c) => !deck.colors.includes(c))
-    return {
-      verdict: 'bad',
-      note: `${card.name} is ${bad.join('') || 'colour-identity'}-illegal in ${deck.deck}`,
-    }
-  }
-  const fits = fitMap.get(card.name)
-  if (fits && fits.has(deck.key)) {
-    return { verdict: 'ok', note: `${deck.deck} — report's stated home for ${card.name}` }
-  }
-  return { verdict: 'warn', note: `${deck.deck}: legal, but off-plan` }
-}

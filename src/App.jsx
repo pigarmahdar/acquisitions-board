@@ -4,7 +4,7 @@ import 'tldraw/tldraw.css'
 import './theme.css'
 import { cards, decks, reports, hauls, haulTitle } from './data.js'
 import { CardShapeUtil, DeckShapeUtil } from './shapes.jsx'
-import { setupBoard, attachVerdictListener, attachBoardProtection, resetBoard, slug } from './board.js'
+import { setupBoard, attachBoardProtection, resetBoard, slug } from './board.js'
 import { BoardContext, BoardTopPanel, BoardSharePanel, BoardSpotlightBar, BoardVignette } from './hud.jsx'
 
 // Part 1 — keep only navigation/selection tools.
@@ -212,7 +212,6 @@ export default function App() {
     editor.user.updateUserPreferences({ colorScheme: 'dark' })
     pagesRef.current = setupBoard(editor)
     disposeRef.current = attachBoardProtection(editor)
-    attachVerdictListener(editor)
     editor.setCurrentPage(pagesRef.current[initialLink.haul])
     applySpotlight(initialLink.theme)
     if (initialLink.card) {
@@ -321,13 +320,13 @@ export default function App() {
           <aside className="intro-card" aria-label="How to read this board">
             <button className="intro-close" onClick={dismissIntro} aria-label="Dismiss introduction">×</button>
             <h2>How to read this board</h2>
-            <p>Every haul is a case file: purchased cards scattered around the twelve decks they were bought for.</p>
+            <p>Every haul is a case file: purchased cards waiting in the middle for you to place by the twelve commanders.</p>
             <ul>
-              <li><b>Drag a card onto a deck</b> for a verdict — ✅ stated home · ⚠️ legal, off-plan · ❌ illegal (it bounces back).</li>
+              <li><b>Drag cards to the commanders</b> you think they belong to — park them near a frame, or fan them around it. Your arrangement saves in your browser.</li>
               <li><b>Double-click a card</b> to peek at its dossier: role, price, foil.</li>
-              <li><span className="legend-string" /> Red string = the report’s stated home for that card.</li>
+              <li>Cards start <b>jumbled in the middle</b> — nothing is pre-placed, so where each card goes is your call.</li>
               <li><b>Spotlight</b> (bottom) dims everything outside one theme. Pan right, or use “case notes”, for the report’s nuances.</li>
-              <li>Messed up the board? <b>Reset board</b> (top right) restores it.</li>
+              <li>Messed up the board? <b>Reset board</b> (top right) re-scatters the cards in the middle and puts the decks back on the ring.</li>
             </ul>
             <div className="intro-actions">
               <button onClick={dismissIntro}>Got it</button>

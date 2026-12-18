@@ -128,7 +128,7 @@ export function BoardSharePanel() {
       <button
         onClick={onResetClick}
         className={confirmReset ? 'danger' : ''}
-        title="Restore the board to its original layout (your drags are cleared)"
+        title="Re-scatter all cards fresh in the middle and put the decks back on the ring (your arrangement is cleared)"
       >
         {confirmReset ? 'reset — sure?' : 'reset board'}
       </button>

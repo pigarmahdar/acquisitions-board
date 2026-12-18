@@ -1,6 +1,5 @@
 import { createShapeId, toRichText } from 'tldraw'
 import { cards, decks, reports, hauls } from './data.js'
-import { registerFit, verdictFor, fitMap } from './shapes.jsx'
 
 const DECK_W = 220
 const DECK_H = 300
@@ -10,48 +9,6 @@ const CARD_H = 210
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 const cardsByHaul = (haul) => cards.filter((c) => c.haul === haul)
 
-// ------------------------------------------------------------------ fit maps
-// Parse each report's §4 "cleanest mapping" list into fitMap: card name ->
-// set of deck keys. Cards listed for a deck are the report's stated homes.
-function resolveCard(haulCards, seg) {
-  const s = seg.trim().replace(/×\d+\.?$/, '').replace(/\.$/, '').trim()
-  const lower = s.toLowerCase()
-  const exact = haulCards.find((c) => c.name.toLowerCase() === lower)
-  if (exact) return exact.name
-  const pre = haulCards.filter((c) => c.name.toLowerCase().startsWith(lower))
-  if (pre.length === 1) return pre[0].name
-  return null
-}
-
-export function parseFitMaps() {
-  for (const haul of hauls) {
-    const rep = reports[haul]
-    const haulCards = cardsByHaul(haul)
-    const sec = rep.sections.find((s) => s.title.startsWith('4.'))
-    if (!sec) continue
-    for (const block of sec.blocks) {
-      if (block.type !== 'list') continue
-      for (const item of block.numbered) {
-        const m = item.match(/^\*\*(.+?)\*\*\s*—\s*(.+)$/)
-        if (!m) continue
-        const [, deckPart, rest] = m
-        const deckNames = deckPart.replace(/\([^)]*\)/g, '').split('/')
-        const cardPart = rest.split('. ')[0]
-        for (const dn of deckNames) {
-          const alias = dn.trim().toLowerCase()
-          const deck = decks.find((d) =>
-            d.report_alias.some((a) => a.toLowerCase() === alias))
-          if (!deck) continue
-          for (const seg of cardPart.split(',')) {
-            const name = resolveCard(haulCards, seg)
-            if (name) registerFit(deck.key, name)
-          }
-        }
-      }
-    }
-  }
-}
-
 // ---------------------------------------------------------------- board setup
 function ensure(editor, partial) {
   if (editor.getShape(partial.id)) return false
@@ -59,8 +16,8 @@ function ensure(editor, partial) {
   return true
 }
 
-// radial board: 12 decks on a ring, cards clustered just inside their home
-// deck's arc so strings run short and organic instead of long parallels
+// radial board: 12 decks on a ring; acquisition cards start in one jumbled
+// spread in the middle, for visitors to place by commander themselves
 const CX = 1800
 const CY = 1400
 const R = 1500
@@ -77,40 +34,25 @@ function deckLayout() {
   })
 }
 
+// Golden-angle (phyllotaxis) spiral: successive cards land ~137° apart, so
+// report-order neighbours end up far apart on the board — a jumble, not a
+// sorted grid. Spacing is scaled by haul size so the spread's footprint
+// (~430 units radius) stays similar for 33- and 44-card hauls; jitter and
+// rotation sell the scatter. Cards overlap neighbours modestly, and the
+// grab-to-front handler in attachBoardProtection surfaces buried ones.
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
+
 function cardLayout(haul) {
-  const layout = deckLayout()
   const cs = cardsByHaul(haul)
-
-  // how many cards call each deck home, for centered fanning
-  const homeCount = new Map()
-  for (const c of cs) {
-    const fitDecks = fitMap.get(c.name)
-    const homeKey = fitDecks ? [...fitDecks][0] : null
-    if (homeKey) homeCount.set(homeKey, (homeCount.get(homeKey) ?? 0) + 1)
-  }
-
-  const slotOf = new Map()
-  return cs.map((c) => {
-    const fitDecks = fitMap.get(c.name)
-    const homeKey = fitDecks ? [...fitDecks][0] : null
-    const deck = homeKey ? layout.find((d) => d.key === homeKey) : null
-    let angle, radius
-    if (deck) {
-      const n = homeCount.get(deck.key) ?? 1
-      const slot = slotOf.get(deck.key) ?? 0
-      slotOf.set(deck.key, slot + 1)
-      const step = Math.min(0.075, 0.85 / Math.max(n, 1))
-      angle = deck.angle + (slot - (n - 1) / 2) * step + (Math.random() - 0.5) * 0.05
-      radius = R - 380 - (slot % 2) * 330 + (Math.random() - 0.5) * 200
-    } else {
-      angle = Math.random() * Math.PI * 2
-      radius = 200 + Math.random() * 520
-    }
+  const spacing = 430 / Math.sqrt(cs.length)
+  return cs.map((c, i) => {
+    const r = spacing * Math.sqrt(i + 0.5)
+    const a = i * GOLDEN_ANGLE
     return {
       ...c,
-      x: CX + radius * Math.cos(angle) - CARD_W / 2,
-      y: CY + radius * Math.sin(angle) - CARD_H / 2,
-      rotation: (Math.random() - 0.5) * 0.16,
+      x: CX + r * Math.cos(a) + (Math.random() - 0.5) * 44 - CARD_W / 2,
+      y: CY + r * Math.sin(a) + (Math.random() - 0.5) * 44 - CARD_H / 2,
+      rotation: (Math.random() - 0.5) * 0.6,
     }
   })
 }
@@ -137,7 +79,6 @@ function noteTexts(haul) {
 }
 
 export function setupBoard(editor) {
-  parseFitMaps()
   const pages = {}
   for (const haul of hauls) {
     let page = editor.getPages().find((p) => p.name === haul)
@@ -148,11 +89,21 @@ export function setupBoard(editor) {
     pages[haul] = page.id
   }
 
+  // Boards saved under the old layout carry pre-placed red strings. Strip
+  // them on load but preserve the visitor's card positions — Reset board is
+  // what re-scatters the cards. (Board protection is attached after
+  // setupBoard in onMount, so deletion is not blocked here; on the reset
+  // path every shape has already been wiped, so this is a no-op.)
+  for (const haul of hauls) {
+    editor.setCurrentPage(pages[haul])
+    const strings = editor.getCurrentPageShapes().filter((s) => s.meta?.part === 'string')
+    if (strings.length) editor.deleteShapes(strings.map((s) => s.id))
+  }
+
   editor.run(() => {
     for (const haul of hauls) {
       const pageId = pages[haul]
       const layout = deckLayout()
-      const pos = {}
 
       for (const d of layout) {
         const deckId = createShapeId(`deck-${slug(haul)}-${d.key}`)
@@ -183,18 +134,7 @@ export function setupBoard(editor) {
       }
 
       for (const c of cardLayout(haul)) {
-        pos[c.name] = c
         const card = cards.find((x) => x.name === c.name && x.haul === haul)
-        const fitDecks = fitMap.get(c.name)
-        let verdict = ''
-        let note = ''
-        if (fitDecks) {
-          const deck = decks.find((d) => fitDecks.has(d.key))
-          if (deck) {
-            verdict = 'ok'
-            note = `${deck.deck} — report's stated home for ${c.name}`
-          }
-        }
         const cardId = createShapeId(`card-${slug(haul)}-${slug(c.name)}`)
         const created = ensure(editor, {
           id: cardId,
@@ -212,8 +152,8 @@ export function setupBoard(editor) {
             theme: card.theme,
             haul: card.haul,
             foil: card.foil,
-            verdict,
-            verdictNote: note,
+            verdict: '',
+            verdictNote: '',
             flipped: false,
           },
         })
@@ -223,45 +163,6 @@ export function setupBoard(editor) {
           if (s && s.props.image !== card.image) {
             editor.updateShape({ id: cardId, type: 'card', props: { image: card.image } })
           }
-        }
-      }
-
-      // pre-slotted red strings for cards with a stated home
-      const stringIds = []
-      for (const [name, fitDecks] of fitMap.entries()) {
-        if (!pos[name]) continue
-        const deckKey = [...fitDecks][0]
-        const cardId = createShapeId(`card-${slug(haul)}-${slug(name)}`)
-        const arrowId = createShapeId(`string-${slug(haul)}-${slug(name)}`)
-        const deck = layout.find((d) => d.key === deckKey)
-        if (!deck) continue
-        stringIds.push(arrowId)
-        if (ensure(editor, {
-          id: arrowId,
-          type: 'arrow',
-          parentId: pageId,
-          x: pos[name].x + CARD_W / 2,
-          y: pos[name].y + CARD_H / 2,
-          props: {
-            kind: 'arc',
-            color: 'red',
-            size: 's',
-            arrowheadStart: 'none',
-            arrowheadEnd: 'none',
-            bend: -22,
-            start: { x: 0, y: 0 },
-            end: { x: deck.x + DECK_W / 2 - pos[name].x - CARD_W / 2, y: deck.y + DECK_H / 2 - pos[name].y - CARD_H / 2 },
-          },
-          meta: { part: 'string', card: name, haul },
-        })) {
-          editor.createBinding({
-            type: 'arrow', fromId: arrowId, toId: cardId,
-            props: { terminal: 'start', normalizedAnchor: { x: 0.5, y: 0.5 }, isExact: false, isPrecise: false },
-          })
-          editor.createBinding({
-            type: 'arrow', fromId: arrowId, toId: createShapeId(`deck-${slug(haul)}-${deckKey}`),
-            props: { terminal: 'end', normalizedAnchor: { x: 0.5, y: 0.5 }, isExact: false, isPrecise: false },
-          })
         }
       }
 
@@ -313,9 +214,6 @@ export function setupBoard(editor) {
         })
         noteY += h + 44
       })
-
-      // strings belong behind the cards they connect
-      if (stringIds.length) editor.sendToBack(stringIds)
     }
   }, { history: 'ignore' })
 
@@ -324,8 +222,8 @@ export function setupBoard(editor) {
 
 // ----------------------------------------------------------- board protection (part 1)
 // Safety lock: board furniture can be moved but never deleted.
-// Cards + decks are blocked outright; arrows/notes are blocked when they
-// carry our meta tag. User doodles (no meta tag) can still be deleted.
+// Cards + decks are blocked outright; case-note shapes are blocked when
+// they carry our meta tag. User doodles (no meta tag) can still be deleted.
 // `resetPermit` is the one deliberate exception: resetBoard() flips it so
 // the board can tear itself down and rebuild its initial layout.
 let resetPermit = false
@@ -334,7 +232,7 @@ export function attachBoardProtection(editor) {
   const disposeDelete = editor.sideEffects.registerBeforeDeleteHandler('shape', (shape) => {
     if (resetPermit) return true
     if (shape.type === 'card' || shape.type === 'deck') return false
-    if (shape.meta?.part === 'string' || shape.meta?.part === 'note') return false
+    if (shape.meta?.part === 'note') return false
   })
 
   // Keep the dragged card on top so it never looks sliced under a deck.
@@ -359,83 +257,10 @@ export function attachBoardProtection(editor) {
   }
 }
 
-// ----------------------------------------------------------- verdict listener
-let disposeVerdict = null
-
-export function attachVerdictListener(editor) {
-  disposeVerdict?.() // never stack two listeners (hot reload / board reset)
-  const lastGood = new Map() // shape id -> {x, y}
-  const bounced = new Set() // shape ids whose next change is our own bounce
-  for (const s of editor.getCurrentPageShapes()) {
-    if (s.type === 'card') lastGood.set(s.id, { x: s.x, y: s.y })
-  }
-
-  function verdictAt(shape) {
-    const cx = shape.x + shape.props.w / 2
-    const cy = shape.y + shape.props.h / 2
-    return editor.getCurrentPageShapes().find((s) =>
-      s.type === 'deck' &&
-      cx >= s.x && cx <= s.x + s.props.w &&
-      cy >= s.y && cy <= s.y + s.props.h)
-  }
-
-  // live feedback while moving: badge only, never fight the drag
-  const unlisten = editor.store.listen(({ changes }) => {
-    for (const [id, diff] of Object.entries(changes.updated ?? {})) {
-      const [prev, next] = diff
-      if (next?.typeName !== 'shape' || next.type !== 'card') continue
-      if (prev.x === next.x && prev.y === next.y) continue
-      if (bounced.delete(id)) continue // our own bounce-back: keep the ❌ visible
-
-      const deckShape = verdictAt(next)
-      if (!deckShape) {
-        lastGood.set(id, { x: next.x, y: next.y })
-        if (next.props.verdict) {
-          editor.updateShape({ id, type: 'card', props: { verdict: '', verdictNote: '' } })
-        }
-        continue
-      }
-      const card = cards.find((c) => c.name === next.props.name && c.haul === next.props.haul)
-      const deck = decks.find((d) => d.key === deckShape.props.key)
-      if (!card || !deck) continue
-      const res = verdictFor(card, deck)
-      if (res.verdict !== 'bad') {
-        lastGood.set(id, { x: next.x, y: next.y })
-      } else if (!lastGood.has(id)) {
-        lastGood.set(id, { x: prev.x, y: prev.y })
-      }
-      if (res.verdict !== next.props.verdict || res.note !== next.props.verdictNote) {
-        editor.updateShape({ id, type: 'card', props: { verdict: res.verdict, verdictNote: res.note } })
-      }
-    }
-  })
-
-  // on release: illegal drops bounce back to the last legal spot
-  const onPointerUp = (info) => {
-    if (info.name !== 'pointer_up') return
-    for (const s of editor.getCurrentPageShapes()) {
-      if (s.type !== 'card' || s.props.verdict !== 'bad') continue
-      const back = lastGood.get(s.id)
-      if (!back || (back.x === s.x && back.y === s.y)) continue
-      bounced.add(s.id)
-      editor.updateShape({ id: s.id, type: 'card', x: back.x, y: back.y })
-    }
-  }
-  editor.on('event', onPointerUp)
-
-  disposeVerdict = () => {
-    try { unlisten?.() } catch { /* already gone */ }
-    try { editor.off('event', onPointerUp) } catch { /* already gone */ }
-    disposeVerdict = null
-  }
-  return disposeVerdict
-}
-
 // ---------------------------------------------------------------- board reset
 // Visitor escape hatch: wipe every shape on every case page and rebuild the
-// initial layout via setupBoard (its `ensure` calls recreate what's missing).
-// The verdict listener is re-attached afterwards so its lastGood map matches
-// the fresh positions instead of the pre-reset ones.
+// initial layout via setupBoard — decks back on the ring, cards re-scattered
+// in a fresh jumble in the middle (setupBoard's `ensure` recreates them).
 export function resetBoard(editor) {
   resetPermit = true
   try {
@@ -447,7 +272,5 @@ export function resetBoard(editor) {
   } finally {
     resetPermit = false
   }
-  disposeVerdict?.()
   setupBoard(editor)
-  attachVerdictListener(editor)
 }
