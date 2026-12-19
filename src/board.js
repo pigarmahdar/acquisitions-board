@@ -227,12 +227,26 @@ export function setupBoard(editor) {
 // `resetPermit` is the one deliberate exception: resetBoard() flips it so
 // the board can tear itself down and rebuild its initial layout.
 let resetPermit = false
+let sweepPermit = false
 
 export function attachBoardProtection(editor) {
   const disposeDelete = editor.sideEffects.registerBeforeDeleteHandler('shape', (shape) => {
-    if (resetPermit) return true
+    if (resetPermit || sweepPermit) return true
     if (shape.type === 'card' || shape.type === 'deck') return false
     if (shape.meta?.part === 'note') return false
+  })
+
+  // No ghost cards: only setupBoard's deterministic ids may exist. Any other
+  // card/deck (Alt-drag clone, paste, etc.) is swept the moment it is created.
+  const disposeCreate = editor.sideEffects.registerAfterCreateHandler('shape', (shape) => {
+    if (shape.type !== 'card' && shape.type !== 'deck') return
+    if (shape.id.startsWith('shape:card-') || shape.id.startsWith('shape:deck-')) return
+    sweepPermit = true
+    try {
+      editor.run(() => editor.deleteShapes([shape.id]), { history: 'ignore' })
+    } finally {
+      sweepPermit = false
+    }
   })
 
   // Keep the dragged card on top so it never looks sliced under a deck.
@@ -253,6 +267,7 @@ export function attachBoardProtection(editor) {
 
   return () => {
     disposeDelete()
+    disposeCreate()
     editor.off('event', handleEvent)
   }
 }

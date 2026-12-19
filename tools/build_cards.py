@@ -230,7 +230,8 @@ def main() -> None:
                 bought = scry_by_setnum(units[0]["set"], units[0]["num"])
                 if bought:
                     image_rec = bought
-            card["image"] = face_image(image_rec, "normal")
+            # shortcut: small art (146×204) is soft if zoomed past ~1x on retina; upgrade zoomed cards to normal if close-up sharpness is asked for.
+            card["image"] = face_image(image_rec, "small")
 
             all_cards.append(card)
             print(f"  {i:02d} {name}")

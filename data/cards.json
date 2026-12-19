@@ -21,7 +21,7 @@
   "role": "Combat damage → permanently steal that creature",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/2/c/2cd9abc9-f289-4294-bc0f-4addc8b92a4e.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/c/2cd9abc9-f289-4294-bc0f-4addc8b92a4e.jpg"
  },
  {
   "name": "Chromeshell Crab",
@@ -45,7 +45,7 @@
   "role": "Morph (4U) → swap any creature you control with any opponent's",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/c/9/c91cf95f-5007-409c-b891-00e10a3477e0.jpg"
+  "image": "https://cards.scryfall.io/small/front/c/9/c91cf95f-5007-409c-b891-00e10a3477e0.jpg"
  },
  {
   "name": "Overtaker",
@@ -69,7 +69,7 @@
   "role": "3U, tap, discard → steal till end of turn + haste",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/1/4/145903cb-9eaa-4f3c-a376-88dcd474ffda.jpg"
+  "image": "https://cards.scryfall.io/small/front/1/4/145903cb-9eaa-4f3c-a376-88dcd474ffda.jpg"
  },
  {
   "name": "Callous Oppressor",
@@ -93,7 +93,7 @@
   "role": "Tap → steal any creature not of the chosen type, while it stays tapped",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/b/3/b3dd3ce7-e0e3-4412-9983-ff933584f59b.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/3/b3dd3ce7-e0e3-4412-9983-ff933584f59b.jpg"
  },
  {
   "name": "Cephalid Constable",
@@ -117,7 +117,7 @@
   "role": "Combat damage → bounce up to that many permanents",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/8/2/82c5272d-df5b-4c21-9bff-4d6245b8d2a6.jpg"
+  "image": "https://cards.scryfall.io/small/front/8/2/82c5272d-df5b-4c21-9bff-4d6245b8d2a6.jpg"
  },
  {
   "name": "Chamber of Manipulation",
@@ -141,7 +141,7 @@
   "role": "Enchant land → land taps to steal till end of turn",
   "units": [],
   "purchase_price": 11.99,
-  "image": "https://cards.scryfall.io/normal/front/5/0/50496069-0f55-4dfe-8b1e-7fc4f649f2f1.jpg"
+  "image": "https://cards.scryfall.io/small/front/5/0/50496069-0f55-4dfe-8b1e-7fc4f649f2f1.jpg"
  },
  {
   "name": "Boomerang",
@@ -165,7 +165,7 @@
   "role": "Bounce any permanent",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/e/9/e9c163b0-fb4b-488b-a955-987c79f7bdf8.jpg"
+  "image": "https://cards.scryfall.io/small/front/e/9/e9c163b0-fb4b-488b-a955-987c79f7bdf8.jpg"
  },
  {
   "name": "Champion's Victory",
@@ -189,7 +189,7 @@
   "role": "Bounce an attacker, only if you'd been attacked this step",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/4/5/451ef657-8590-497a-9d98-a732d4de6165.jpg"
+  "image": "https://cards.scryfall.io/small/front/4/5/451ef657-8590-497a-9d98-a732d4de6165.jpg"
  },
  {
   "name": "Dissipation Field",
@@ -213,7 +213,7 @@
   "role": "(4) any permanent that damages you bounces. Symbiotic with Zedruu/giveaway politics: damage-based removal becomes your bounce suite.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/d/d/dd2d9f47-2bd2-4a97-90c7-beca18a8e7fa.jpg"
+  "image": "https://cards.scryfall.io/small/front/d/d/dd2d9f47-2bd2-4a97-90c7-beca18a8e7fa.jpg"
  },
  {
   "name": "Cloud Cover",
@@ -239,7 +239,7 @@
   "role": "(2WU) bounce your own permanent when targeted. **WU identity only** — see §4.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/9/4/943b3886-5556-474f-8dc1-18219e25abc3.jpg"
+  "image": "https://cards.scryfall.io/small/front/9/4/943b3886-5556-474f-8dc1-18219e25abc3.jpg"
  },
  {
   "name": "Chill",
@@ -263,7 +263,7 @@
   "role": "(2) red spells cost {2} more. Narrow but real in mono-red metas.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/2/4/24846eba-e085-4d1d-8c7a-d4faf11034a6.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/4/24846eba-e085-4d1d-8c7a-d4faf11034a6.jpg"
  },
  {
   "name": "Embargo",
@@ -287,7 +287,7 @@
   "role": "(4) nonlands don't untap, you pay 2 life/upkeep. Close to a one-sided lock in Eluge (your board holds a one-turn muster via \"don't untap\" + flash); dangerous to cast for tempo, best as a pillowfort endgame piece.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/3/f/3fca3c65-f20e-4978-bfbb-ee7f9e1d829f.jpg"
+  "image": "https://cards.scryfall.io/small/front/3/f/3fca3c65-f20e-4978-bfbb-ee7f9e1d829f.jpg"
  },
  {
   "name": "Balance of Power",
@@ -311,7 +311,7 @@
   "role": "(5) catch-up draw off the opponent's hand-size lead. Fits Sokrates (Card Draw Capitalism) and Kynaios/Tiro tax-garden perfectly.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/8/3/83f46988-c3ee-42e9-ade6-0b6302b8b952.jpg"
+  "image": "https://cards.scryfall.io/small/front/8/3/83f46988-c3ee-42e9-ade6-0b6302b8b952.jpg"
  },
  {
   "name": "Crystal Spray",
@@ -335,7 +335,7 @@
   "role": "(3) text-change color/land words + draw. The hidden gem: it is the only colour-word-hate removal here (turn \"black\" protection into \"white\", etc.) and its draw means it cycles in any blue list.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/8/7/8798a4f1-34bb-449d-a8cc-faf8bda8e0ab.jpg"
+  "image": "https://cards.scryfall.io/small/front/8/7/8798a4f1-34bb-449d-a8cc-faf8bda8e0ab.jpg"
  },
  {
   "name": "Artificial Evolution",
@@ -359,7 +359,7 @@
   "role": "(1) change creature type indefinitely. Changeling enabler — see §2.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/f/4/f46894d1-2503-43fa-938e-7bbf19101d13.jpg"
+  "image": "https://cards.scryfall.io/small/front/f/4/f46894d1-2503-43fa-938e-7bbf19101d13.jpg"
  },
  {
   "name": "Mirage Mirror",
@@ -379,7 +379,7 @@
   "role": "(3, colourless) becomes a copy of any artifact/creature/enchantment/land till end of turn. Universal everywhere; strongest in Ivy (needs a {2} \"copy this turn\" that also copies your own best permanent).",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/e/5/e516bc14-749c-4da6-b5d3-cb5c16316e0c.jpg"
+  "image": "https://cards.scryfall.io/small/front/e/5/e516bc14-749c-4da6-b5d3-cb5c16316e0c.jpg"
  },
  {
   "name": "Thespian's Stage",
@@ -399,7 +399,7 @@
   "role": "(0, colourless) copies any land. The only card you bought in triplicate, and the deepest cut: Stage is a **second copy of your best land** (Command Tower, bounce land, and in a landfall deck, a second Kynaios/Tiro activation). Three copies suggests you intend one per land-heavy deck.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/2/6/269a926d-7788-4668-8bd8-7572dbf5f5eb.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/6/269a926d-7788-4668-8bd8-7572dbf5f5eb.jpg"
  },
  {
   "name": "Gogo, Master of Mimicry",
@@ -423,7 +423,7 @@
   "role": "(2U) {X}{X}, tap → copy target activated/triggered ability X times. The only card here that copies *abilities rather than permanents*. Perfect for Ivy and Ms. Bumbleflower (triggered-ability density), serviceable for Gor Muldrak (trigger doubling via X=2+).",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/c/c/cce4eb99-d960-4ab7-911a-bb4ea74d1775.jpg"
+  "image": "https://cards.scryfall.io/small/front/c/c/cce4eb99-d960-4ab7-911a-bb4ea74d1775.jpg"
  },
  {
   "name": "Harness Infinity",
@@ -449,7 +449,7 @@
   "role": "(3BBGGG) exchange hand and graveyard. Not a copy effect per se but the same philosophy: your graveyard becomes your library. **Only legal in Morophon and Wise Mothman** (§4). In Mothman this is a one-card mill engine: dump a radiated-mill graveyard into hand, then re-mill it.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/f/7/f74120ce-9f11-449f-bb72-04fe2a27a9f6.jpg"
+  "image": "https://cards.scryfall.io/small/front/f/7/f74120ce-9f11-449f-bb72-04fe2a27a9f6.jpg"
  },
  {
   "name": "Lux Cannon",
@@ -469,7 +469,7 @@
   "role": "Tap → charge counter; 3 counters → destroy any permanent",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/d/4/d477db7e-d964-45b2-95ee-d6a382dd2aa9.jpg"
+  "image": "https://cards.scryfall.io/small/front/d/4/d477db7e-d964-45b2-95ee-d6a382dd2aa9.jpg"
  },
  {
   "name": "Culling Scales",
@@ -489,7 +489,7 @@
   "role": "Upkeep → destroy the lowest-MV nonland permanent (anyone's)",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/d/b/db9a57d6-bba6-463d-ad12-6f93c035d16b.jpg"
+  "image": "https://cards.scryfall.io/small/front/d/b/db9a57d6-bba6-463d-ad12-6f93c035d16b.jpg"
  },
  {
   "name": "The Guardian of Forever",
@@ -509,7 +509,7 @@
   "role": "Defender 0/6; sac a nontoken creature → it returns at next end step (Legends)",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/b/6/b682a918-4f3a-41ce-90d9-f7acca9acfde.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/6/b682a918-4f3a-41ce-90d9-f7acca9acfde.jpg"
  },
  {
   "name": "Orcrist, Goblin-cleaver",
@@ -529,7 +529,7 @@
   "role": "Equipment; on combat damage choose a creature type → treasure token per creature of that type. **Your priciest card ($15.99)**",
   "units": [],
   "purchase_price": 15.99,
-  "image": "https://cards.scryfall.io/normal/front/f/5/f54f1c1d-6a22-43e9-a842-0a1ae25b323c.jpg"
+  "image": "https://cards.scryfall.io/small/front/f/5/f54f1c1d-6a22-43e9-a842-0a1ae25b323c.jpg"
  },
  {
   "name": "Grim Feast",
@@ -555,7 +555,7 @@
   "role": "Upkeep: 1 damage to you; gain life = toughness when a creature dies in an opponent's graveyard",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/a/6/a69dc4ac-7354-465e-b859-d8556f3b1498.jpg"
+  "image": "https://cards.scryfall.io/small/front/a/6/a69dc4ac-7354-465e-b859-d8556f3b1498.jpg"
  },
  {
   "name": "Yavimaya Elder",
@@ -579,7 +579,7 @@
   "role": "Dies → tutor 2 basics; sac → draw",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/2/7/27dacbde-a646-418c-b569-4a4f11c9faae.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/7/27dacbde-a646-418c-b569-4a4f11c9faae.jpg"
  },
  {
   "name": "David and Carol Marcus, Creators",
@@ -603,7 +603,7 @@
   "role": "ETB → tapped Planet land token (any colour)",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/5/5/55d21155-647e-4892-b349-86b8d4e6d9b9.jpg"
+  "image": "https://cards.scryfall.io/small/front/5/5/55d21155-647e-4892-b349-86b8d4e6d9b9.jpg"
  },
  {
   "name": "Shu General",
@@ -627,7 +627,7 @@
   "role": "Vigilance + horsemanship (\"can't be blocked except by horsemanship\")",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/1/6/167c1d3f-e013-48b7-a961-590136bda297.jpg"
+  "image": "https://cards.scryfall.io/small/front/1/6/167c1d3f-e013-48b7-a961-590136bda297.jpg"
  },
  {
   "name": "Yuan Shao's Infantry",
@@ -651,7 +651,7 @@
   "role": "\"Can't be blocked if it attacks alone\"",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/a/2/a2623481-cee3-4a9d-933b-235fcde9a27b.jpg"
+  "image": "https://cards.scryfall.io/small/front/a/2/a2623481-cee3-4a9d-933b-235fcde9a27b.jpg"
  },
  {
   "name": "Lwaxana Troi, Charming Guest",
@@ -675,7 +675,7 @@
   "role": "Optional untap; 2R tap → target creature's triggered ability triggers an extra time (Lwaxana stays tapped)",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/1/9/19bf2f2f-4be2-4958-bfab-eb46c9ca1995.jpg"
+  "image": "https://cards.scryfall.io/small/front/1/9/19bf2f2f-4be2-4958-bfab-eb46c9ca1995.jpg"
  },
  {
   "name": "Sacred Ground",
@@ -699,7 +699,7 @@
   "role": "Land milled by opponents returns to battlefield",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/d/7/d72dc68a-d6f9-4a18-8282-0f104999591f.jpg"
+  "image": "https://cards.scryfall.io/small/front/d/7/d72dc68a-d6f9-4a18-8282-0f104999591f.jpg"
  },
  {
   "name": "Circle of Protection: Black",
@@ -723,7 +723,7 @@
   "role": "Prevent black-source damage",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/e/d/edab2933-5970-4a17-ac00-abcd2c048fdc.jpg"
+  "image": "https://cards.scryfall.io/small/front/e/d/edab2933-5970-4a17-ac00-abcd2c048fdc.jpg"
  },
  {
   "name": "Demystify",
@@ -747,7 +747,7 @@
   "role": "Destroy enchantment",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/e/3/e3979b88-ac58-420a-8c03-37ea5d93d0f1.jpg"
+  "image": "https://cards.scryfall.io/small/front/e/3/e3979b88-ac58-420a-8c03-37ea5d93d0f1.jpg"
  },
  {
   "name": "Teferi's Imp",
@@ -771,7 +771,7 @@
   "role": "Phasing — discard out / draw in; cheap blue evasion that doubles as card selection.",
   "units": [],
   "purchase_price": null,
-  "image": "https://cards.scryfall.io/normal/front/0/4/048f2368-0e2f-4197-b977-353d38b38ccc.jpg"
+  "image": "https://cards.scryfall.io/small/front/0/4/048f2368-0e2f-4197-b977-353d38b38ccc.jpg"
  },
  {
   "name": "Back to Basics",
@@ -802,7 +802,7 @@
    }
   ],
   "purchase_price": 6.49,
-  "image": "https://cards.scryfall.io/normal/front/0/6/0600d6c2-0f72-4e79-a55d-1f06dffa48c2.jpg"
+  "image": "https://cards.scryfall.io/small/front/0/6/0600d6c2-0f72-4e79-a55d-1f06dffa48c2.jpg"
  },
  {
   "name": "Winter Moon",
@@ -829,7 +829,7 @@
    }
   ],
   "purchase_price": 1.29,
-  "image": "https://cards.scryfall.io/normal/front/f/7/f76bc2da-8f4b-4153-8a7b-c601b19affaf.jpg"
+  "image": "https://cards.scryfall.io/small/front/f/7/f76bc2da-8f4b-4153-8a7b-c601b19affaf.jpg"
  },
  {
   "name": "Damping Engine",
@@ -856,7 +856,7 @@
    }
   ],
   "purchase_price": 1.29,
-  "image": "https://cards.scryfall.io/normal/front/8/7/87841977-75ff-49c3-b832-3f0cf48b50b2.jpg"
+  "image": "https://cards.scryfall.io/small/front/8/7/87841977-75ff-49c3-b832-3f0cf48b50b2.jpg"
  },
  {
   "name": "Ward of Bones",
@@ -883,7 +883,7 @@
    }
   ],
   "purchase_price": 27.99,
-  "image": "https://cards.scryfall.io/normal/front/a/2/a271351e-5d5e-443b-99a4-ebdc8a3c4923.jpg"
+  "image": "https://cards.scryfall.io/small/front/a/2/a271351e-5d5e-443b-99a4-ebdc8a3c4923.jpg"
  },
  {
   "name": "Crawlspace",
@@ -910,7 +910,7 @@
    }
   ],
   "purchase_price": 15.99,
-  "image": "https://cards.scryfall.io/normal/front/9/7/97c8e1ed-b3ab-4a08-9336-e513f23d45b3.jpg"
+  "image": "https://cards.scryfall.io/small/front/9/7/97c8e1ed-b3ab-4a08-9336-e513f23d45b3.jpg"
  },
  {
   "name": "Umbilicus",
@@ -937,7 +937,7 @@
    }
   ],
   "purchase_price": 0.59,
-  "image": "https://cards.scryfall.io/normal/front/6/5/6556ed8e-2ad9-4135-902a-24f8e327584b.jpg"
+  "image": "https://cards.scryfall.io/small/front/6/5/6556ed8e-2ad9-4135-902a-24f8e327584b.jpg"
  },
  {
   "name": "Pandemonium",
@@ -968,7 +968,7 @@
    }
   ],
   "purchase_price": 1.79,
-  "image": "https://cards.scryfall.io/normal/front/7/5/75b19dbe-1f36-4881-9a2d-b005abef501f.jpg"
+  "image": "https://cards.scryfall.io/small/front/7/5/75b19dbe-1f36-4881-9a2d-b005abef501f.jpg"
  },
  {
   "name": "Earnest Fellowship",
@@ -999,7 +999,7 @@
    }
   ],
   "purchase_price": 1.79,
-  "image": "https://cards.scryfall.io/normal/front/6/6/66392169-5c6f-46bf-b0df-5670e40aecd9.jpg"
+  "image": "https://cards.scryfall.io/small/front/6/6/66392169-5c6f-46bf-b0df-5670e40aecd9.jpg"
  },
  {
   "name": "Mirror of Life Trapping",
@@ -1026,7 +1026,7 @@
    }
   ],
   "purchase_price": 0.49,
-  "image": "https://cards.scryfall.io/normal/front/a/0/a0937a60-887b-46d0-b573-099626d57bcf.jpg"
+  "image": "https://cards.scryfall.io/small/front/a/0/a0937a60-887b-46d0-b573-099626d57bcf.jpg"
  },
  {
   "name": "Counterbalance",
@@ -1057,7 +1057,7 @@
    }
   ],
   "purchase_price": 3.99,
-  "image": "https://cards.scryfall.io/normal/front/9/5/95949438-884d-420d-b7c4-972327ca486b.jpg"
+  "image": "https://cards.scryfall.io/small/front/9/5/95949438-884d-420d-b7c4-972327ca486b.jpg"
  },
  {
   "name": "Voidslime",
@@ -1090,7 +1090,7 @@
    }
   ],
   "purchase_price": 0.69,
-  "image": "https://cards.scryfall.io/normal/front/5/4/54651638-f295-4d74-bd48-7a34743ab391.jpg"
+  "image": "https://cards.scryfall.io/small/front/5/4/54651638-f295-4d74-bd48-7a34743ab391.jpg"
  },
  {
   "name": "Absorb",
@@ -1123,7 +1123,7 @@
    }
   ],
   "purchase_price": 0.59,
-  "image": "https://cards.scryfall.io/normal/front/7/a/7a5f70fa-7f96-4b7e-a1cf-56a053f0bff6.jpg"
+  "image": "https://cards.scryfall.io/small/front/7/a/7a5f70fa-7f96-4b7e-a1cf-56a053f0bff6.jpg"
  },
  {
   "name": "Hurkyl's Recall",
@@ -1154,7 +1154,7 @@
    }
   ],
   "purchase_price": 1.29,
-  "image": "https://cards.scryfall.io/normal/front/b/e/bee569a6-20b0-4d37-91d6-db18de4b90c6.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/e/bee569a6-20b0-4d37-91d6-db18de4b90c6.jpg"
  },
  {
   "name": "Time Stretch",
@@ -1185,7 +1185,7 @@
    }
   ],
   "purchase_price": 6.49,
-  "image": "https://cards.scryfall.io/normal/front/d/4/d4c3d626-880c-422a-ac09-a79a52847477.jpg"
+  "image": "https://cards.scryfall.io/small/front/d/4/d4c3d626-880c-422a-ac09-a79a52847477.jpg"
  },
  {
   "name": "Mind's Dilation",
@@ -1216,7 +1216,7 @@
    }
   ],
   "purchase_price": 4.49,
-  "image": "https://cards.scryfall.io/normal/front/4/f/4f2980ba-2468-4a36-afdb-87e6567797a9.jpg"
+  "image": "https://cards.scryfall.io/small/front/4/f/4f2980ba-2468-4a36-afdb-87e6567797a9.jpg"
  },
  {
   "name": "Moderation",
@@ -1249,7 +1249,7 @@
    }
   ],
   "purchase_price": 0.49,
-  "image": "https://cards.scryfall.io/normal/front/b/c/bcab41d9-e002-4183-bbbe-b1f955217b3c.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/c/bcab41d9-e002-4183-bbbe-b1f955217b3c.jpg"
  },
  {
   "name": "Assimilation Aegis",
@@ -1282,7 +1282,7 @@
    }
   ],
   "purchase_price": 0.99,
-  "image": "https://cards.scryfall.io/normal/front/0/1/014bf3c6-e46f-48f8-902f-82deeba260b2.jpg"
+  "image": "https://cards.scryfall.io/small/front/0/1/014bf3c6-e46f-48f8-902f-82deeba260b2.jpg"
  },
  {
   "name": "Volo, Itinerant Scholar",
@@ -1313,7 +1313,7 @@
    }
   ],
   "purchase_price": 0.99,
-  "image": "https://cards.scryfall.io/normal/front/8/6/862b6d5e-548f-4765-9d39-08d6115b4012.jpg"
+  "image": "https://cards.scryfall.io/small/front/8/6/862b6d5e-548f-4765-9d39-08d6115b4012.jpg"
  },
  {
   "name": "Hanna, Ship's Navigator",
@@ -1346,7 +1346,7 @@
    }
   ],
   "purchase_price": 0.69,
-  "image": "https://cards.scryfall.io/normal/front/b/e/be21540e-2048-45bf-b029-a6a2112f313a.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/e/be21540e-2048-45bf-b029-a6a2112f313a.jpg"
  },
  {
   "name": "The Necrobloom",
@@ -1381,7 +1381,7 @@
    }
   ],
   "purchase_price": 1.49,
-  "image": "https://cards.scryfall.io/normal/front/9/0/90c5c8e0-0744-4bd3-a5a1-ca71c287569b.jpg"
+  "image": "https://cards.scryfall.io/small/front/9/0/90c5c8e0-0744-4bd3-a5a1-ca71c287569b.jpg"
  },
  {
   "name": "Genku, Future Shaper",
@@ -1414,7 +1414,7 @@
    }
   ],
   "purchase_price": 0.79,
-  "image": "https://cards.scryfall.io/normal/front/c/8/c853b432-e5cc-4637-b496-5e9e4620727f.jpg"
+  "image": "https://cards.scryfall.io/small/front/c/8/c853b432-e5cc-4637-b496-5e9e4620727f.jpg"
  },
  {
   "name": "Kotis, Sibsig Champion",
@@ -1449,7 +1449,7 @@
    }
   ],
   "purchase_price": 1.29,
-  "image": "https://cards.scryfall.io/normal/front/b/9/b9ea2e9c-c1c7-4870-877a-023118909f56.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/9/b9ea2e9c-c1c7-4870-877a-023118909f56.jpg"
  },
  {
   "name": "Jackal, Genius Geneticist",
@@ -1482,7 +1482,7 @@
    }
   ],
   "purchase_price": 0.49,
-  "image": "https://cards.scryfall.io/normal/front/c/0/c0ab07d6-b7c3-4129-9aef-cfdcfabec4b2.jpg"
+  "image": "https://cards.scryfall.io/small/front/c/0/c0ab07d6-b7c3-4129-9aef-cfdcfabec4b2.jpg"
  },
  {
   "name": "Bottled Cloister",
@@ -1509,7 +1509,7 @@
    }
   ],
   "purchase_price": 0.49,
-  "image": "https://cards.scryfall.io/normal/front/5/b/5bf42acc-d2d3-4165-b257-6885df2d1ba4.jpg"
+  "image": "https://cards.scryfall.io/small/front/5/b/5bf42acc-d2d3-4165-b257-6885df2d1ba4.jpg"
  },
  {
   "name": "Ersatz Gnomes",
@@ -1536,7 +1536,7 @@
    }
   ],
   "purchase_price": 0.35,
-  "image": "https://cards.scryfall.io/normal/front/5/a/5a2747ab-00c8-4f59-b9a6-54ff4e99f6c8.jpg"
+  "image": "https://cards.scryfall.io/small/front/5/a/5a2747ab-00c8-4f59-b9a6-54ff4e99f6c8.jpg"
  },
  {
   "name": "Lotus Blossom",
@@ -1563,7 +1563,7 @@
    }
   ],
   "purchase_price": 1.99,
-  "image": "https://cards.scryfall.io/normal/front/4/6/46d17e0a-5407-4fde-8eb0-8f580eab5565.jpg"
+  "image": "https://cards.scryfall.io/small/front/4/6/46d17e0a-5407-4fde-8eb0-8f580eab5565.jpg"
  },
  {
   "name": "Stone Calendar",
@@ -1590,7 +1590,7 @@
    }
   ],
   "purchase_price": 10.99,
-  "image": "https://cards.scryfall.io/normal/front/a/4/a49ba1a5-33b1-40f2-9780-26139ed829d7.jpg"
+  "image": "https://cards.scryfall.io/small/front/a/4/a49ba1a5-33b1-40f2-9780-26139ed829d7.jpg"
  },
  {
   "name": "Perilous Vault",
@@ -1617,7 +1617,7 @@
    }
   ],
   "purchase_price": 1.29,
-  "image": "https://cards.scryfall.io/normal/front/b/9/b9df7b8c-f034-4085-9633-d1a8f16a02ce.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/9/b9df7b8c-f034-4085-9633-d1a8f16a02ce.jpg"
  },
  {
   "name": "Aether Vial",
@@ -1644,7 +1644,7 @@
    }
   ],
   "purchase_price": 2.99,
-  "image": "https://cards.scryfall.io/normal/front/f/f/ff937493-c13c-48c3-a42f-7b15ee033759.jpg"
+  "image": "https://cards.scryfall.io/small/front/f/f/ff937493-c13c-48c3-a42f-7b15ee033759.jpg"
  },
  {
   "name": "Skyclave Relic",
@@ -1671,7 +1671,7 @@
    }
   ],
   "purchase_price": 1.99,
-  "image": "https://cards.scryfall.io/normal/front/2/0/20259dff-4984-4d0b-aa49-34f3aaf31e3a.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/0/20259dff-4984-4d0b-aa49-34f3aaf31e3a.jpg"
  },
  {
   "name": "Cryptic Gateway",
@@ -1698,7 +1698,7 @@
    }
   ],
   "purchase_price": 1.29,
-  "image": "https://cards.scryfall.io/normal/front/c/8/c872e2b4-3ca9-4649-b863-17c0c4065f63.jpg"
+  "image": "https://cards.scryfall.io/small/front/c/8/c872e2b4-3ca9-4649-b863-17c0c4065f63.jpg"
  },
  {
   "name": "Phyrexian Metamorph",
@@ -1729,7 +1729,7 @@
    }
   ],
   "purchase_price": 5.99,
-  "image": "https://cards.scryfall.io/normal/front/d/2/d2e27911-87cb-49a0-a34f-6afe4bddd592.jpg"
+  "image": "https://cards.scryfall.io/small/front/d/2/d2e27911-87cb-49a0-a34f-6afe4bddd592.jpg"
  },
  {
   "name": "Secret Plans",
@@ -1762,7 +1762,7 @@
    }
   ],
   "purchase_price": 0.35,
-  "image": "https://cards.scryfall.io/normal/front/b/9/b921da9a-b140-463f-aeee-6d16aaa5246c.jpg"
+  "image": "https://cards.scryfall.io/small/front/b/9/b921da9a-b140-463f-aeee-6d16aaa5246c.jpg"
  },
  {
   "name": "Regenerations Restored",
@@ -1795,7 +1795,7 @@
    }
   ],
   "purchase_price": 0.49,
-  "image": "https://cards.scryfall.io/normal/front/3/f/3f7c35e0-b304-4b24-a8a1-5ccc4bb2aad0.jpg"
+  "image": "https://cards.scryfall.io/small/front/3/f/3f7c35e0-b304-4b24-a8a1-5ccc4bb2aad0.jpg"
  },
  {
   "name": "Inventive Iteration // Living Breakthrough",
@@ -1824,7 +1824,7 @@
    }
   ],
   "purchase_price": 0.49,
-  "image": "https://cards.scryfall.io/normal/front/c/0/c0f54308-cbfb-484c-bb4d-efc04ef8d9a4.jpg"
+  "image": "https://cards.scryfall.io/small/front/c/0/c0f54308-cbfb-484c-bb4d-efc04ef8d9a4.jpg"
  },
  {
   "name": "Fleetfoot Dancer",
@@ -1859,7 +1859,7 @@
    }
   ],
   "purchase_price": 0.49,
-  "image": "https://cards.scryfall.io/normal/front/2/4/2473d738-fe15-402a-ad24-0d6e5c4dfda3.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/4/2473d738-fe15-402a-ad24-0d6e5c4dfda3.jpg"
  },
  {
   "name": "Boil",
@@ -1896,7 +1896,7 @@
    }
   ],
   "purchase_price": 1.8399999999999999,
-  "image": "https://cards.scryfall.io/normal/front/1/e/1e06c4c7-0cdd-4f4c-b61c-3268a410ccee.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/f/2fa1c529-44e5-41b6-9704-ae2319f31f13.jpg"
  },
  {
   "name": "Exile",
@@ -1927,7 +1927,7 @@
    }
   ],
   "purchase_price": 2.79,
-  "image": "https://cards.scryfall.io/normal/front/1/0/108b85ff-ed03-4b3e-872f-1cad1a27b930.jpg"
+  "image": "https://cards.scryfall.io/small/front/1/0/108b85ff-ed03-4b3e-872f-1cad1a27b930.jpg"
  },
  {
   "name": "Starfield Vocalist",
@@ -1958,7 +1958,7 @@
    }
   ],
   "purchase_price": 6.49,
-  "image": "https://cards.scryfall.io/normal/front/0/0/0080d39f-10ae-491e-90e1-91464a0eee5a.jpg"
+  "image": "https://cards.scryfall.io/small/front/0/0/0080d39f-10ae-491e-90e1-91464a0eee5a.jpg"
  },
  {
   "name": "Inevitable Betrayal",
@@ -1989,7 +1989,7 @@
    }
   ],
   "purchase_price": 1.49,
-  "image": "https://cards.scryfall.io/normal/front/2/8/28c015a6-dc4c-49f6-8d39-4c7b598e5a61.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/8/28c015a6-dc4c-49f6-8d39-4c7b598e5a61.jpg"
  },
  {
   "name": "Thought Scour",
@@ -2020,7 +2020,7 @@
    }
   ],
   "purchase_price": 1.29,
-  "image": "https://cards.scryfall.io/normal/front/4/3/4370142f-441b-4e70-bef9-f79e6a877ee9.jpg"
+  "image": "https://cards.scryfall.io/small/front/4/3/4370142f-441b-4e70-bef9-f79e6a877ee9.jpg"
  },
  {
   "name": "Shadow Kin",
@@ -2051,7 +2051,7 @@
    }
   ],
   "purchase_price": 1.99,
-  "image": "https://cards.scryfall.io/normal/front/0/0/00ca621f-c409-4255-828b-c9957e82c06f.jpg"
+  "image": "https://cards.scryfall.io/small/front/0/0/00ca621f-c409-4255-828b-c9957e82c06f.jpg"
  },
  {
   "name": "Fade Away",
@@ -2082,7 +2082,7 @@
    }
   ],
   "purchase_price": 0.99,
-  "image": "https://cards.scryfall.io/normal/front/a/6/a6f9103e-dcc2-4f7a-a8ca-eaa831f5f83b.jpg"
+  "image": "https://cards.scryfall.io/small/front/a/6/a6f9103e-dcc2-4f7a-a8ca-eaa831f5f83b.jpg"
  },
  {
   "name": "Inner Sanctum",
@@ -2113,6 +2113,6 @@
    }
   ],
   "purchase_price": 0.69,
-  "image": "https://cards.scryfall.io/normal/front/2/2/2298faae-370e-4b87-bf32-d20c2282a928.jpg"
+  "image": "https://cards.scryfall.io/small/front/2/2/2298faae-370e-4b87-bf32-d20c2282a928.jpg"
  }
 ]

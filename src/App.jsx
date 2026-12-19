@@ -18,7 +18,18 @@ const boardOverrides = {
     }
     return tools
   },
+  // Part 2 — no ghost cards: drop the keymap/action entries that create copies.
+  actions(_editor, actions) {
+    delete actions.duplicate
+    delete actions.paste
+    delete actions['paste-at-cursor']
+    delete actions['paste-plain-text-at-cursor']
+    return actions
+  },
 }
+
+// Stabilised for <Tldraw>: the SDK's documented veto for native paste.
+const boardOptions = { onClipboardPasteRaw: () => false }
 
 const LICENSE_KEY = import.meta.env.VITE_TLDRAW_KEY ?? ''
 const INTRO_KEY = 'acquisitions-board-intro-dismissed-v1'
@@ -312,6 +323,7 @@ export default function App() {
             persistenceKey="acquisitions-board-v3"
             shapeUtils={[CardShapeUtil, DeckShapeUtil]}
             overrides={boardOverrides}
+            options={boardOptions}
             components={boardComponents}
             onMount={onMount}
           />
