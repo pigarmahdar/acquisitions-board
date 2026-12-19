@@ -75,14 +75,22 @@ function CardFace({ shape, util }) {
     () => util.editor.getEditingShapeId() === shape.id,
     [shape.id],
   )
-  return editing ? <CardBack shape={shape} /> : <CardFront shape={shape} />
+  return editing ? <CardBack shape={shape} /> : <CardFront shape={shape} util={util} />
 }
 
-function CardFront({ shape }) {
+function CardFront({ shape, util }) {
   const p = shape.props
+  // Stored art is /small/ (146×204) so fit-view pans stay light; swap to
+  // /normal/ as soon as the card spans more device pixels than small has.
+  const hiRes = useValue(
+    'card-hi-res',
+    () => util.editor.getZoomLevel() * window.devicePixelRatio >= 1,
+    [],
+  )
+  const src = hiRes ? p.image.replace('/small/', '/normal/') : p.image
   return (
     <div className="card-face">
-      <img src={p.image} alt={p.name} draggable={false} />
+      <img src={src} alt={p.name} draggable={false} loading="lazy" />
       {p.foil && <div className="card-foil">foil</div>}
     </div>
   )
